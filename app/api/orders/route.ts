@@ -13,6 +13,7 @@ export async function POST(req: Request) {
     const method = String(body.payment_method || "razorpay");
     const customerName = String(body.customer_name || "").trim();
     const customerMobile = String(body.customer_mobile || "");
+    const specialInstructions = String(body.special_instructions || "").trim().slice(0, 1000);
 
     if (!Number.isSafeInteger(table) || table < 1 || !token || !Array.isArray(body.items) || !body.items.length || body.items.length > 30)
       return NextResponse.json({ error: "Invalid table QR or order items." }, { status: 400 });
@@ -36,12 +37,17 @@ export async function POST(req: Request) {
     const ids = [...new Set(body.items.map((x: any) => x.menu_item_id))];
     if (ids.length !== body.items.length)
       return NextResponse.json({ error: "Duplicate menu lines are not allowed." }, { status: 400 });
-    const { data: menu, error: menuError } = await db.from("menu_items").select("id,price").in("id", ids).eq("is_available", true);
+    const { data: menu, error: menuError } = await db.from("menu_items").select("id,price,stock_quantity,prep_minutes").in("id", ids).eq("is_available", true);
     if (menuError || !menu || menu.length !== ids.length)
       return NextResponse.json({ error: "One or more dishes are unavailable." }, { status: 400 });
 
+    const menuById = new Map(menu.map((item: any) => [item.id, item]));
+    for (const line of body.items) { const row:any=menuById.get(line.menu_item_id); if(row.stock_quantity!==null && Number(row.stock_quantity)<line.quantity) return NextResponse.json({error:`Only ${row.stock_quantity} unit(s) of this dish are currently available.`},{status:409}); }
     const prices = new Map(menu.map((item: any) => [item.id, Number(item.price)]));
-    const total = body.items.reduce((sum: number, item: any) => sum + Number(prices.get(item.menu_item_id) || 0) * item.quantity, 0);
+    const subtotal = body.items.reduce((sum: number, item: any) => sum + Number(prices.get(item.menu_item_id) || 0) * item.quantity, 0);
+    let discount=0,couponCode=null;
+    if(body.coupon_code){const code=String(body.coupon_code).trim().toUpperCase();const {data:offer}=await db.from("restaurant_offers").select("code,discount_type,discount_value,min_order,max_discount,usage_limit,usage_count").eq("code",code).eq("is_active",true).maybeSingle();if(!offer|| (offer.usage_limit!==null&&offer.usage_count>=offer.usage_limit)||subtotal<Number(offer.min_order||0))return NextResponse.json({error:"Coupon is invalid, expired or the minimum order is not met."},{status:400});discount=offer.discount_type==="percent"?subtotal*Number(offer.discount_value)/100:Number(offer.discount_value);if(offer.max_discount!==null)discount=Math.min(discount,Number(offer.max_discount));discount=Math.min(subtotal,Math.round(discount*100)/100);couponCode=offer.code;}
+    const total = Math.max(0,subtotal-discount);
     if (!Number.isFinite(total) || total <= 0)
       return NextResponse.json({ error: "Invalid order total." }, { status: 400 });
 
@@ -49,16 +55,16 @@ export async function POST(req: Request) {
     let razorpayOrder: any = null;
     if (method === "razorpay") razorpayOrder = await createRazorpayOrder(Math.round(total * 100), `MR-${randomUUID().slice(0, 8)}`);
 
-    const eta = Number(settings?.default_eta_minutes || 20);
+    const eta = Math.max(Number(settings?.default_eta_minutes || 20), ...menu.map((item:any)=>Number(item.prep_minutes||0)));
     const { data: order, error: orderError } = await db.from("orders").insert({
-      table_number: table, total, payment_method: method, customer_name: customerName, customer_mobile: customerMobile,
+      table_number: table, total, coupon_code:couponCode, discount_amount:discount, payment_method: method, customer_name: customerName, customer_mobile: customerMobile, special_instructions: specialInstructions,
       eta_minutes: eta, status: method === "cash" ? "awaiting_cash" : "pending_payment", payment_status: "pending",
       razorpay_order_id: razorpayOrder?.id || null,
     }).select("id").single();
     if (orderError) throw orderError;
 
     const orderLines = body.items.map((item: any) => ({
-      order_id: order.id, menu_item_id: item.menu_item_id, quantity: item.quantity, unit_price: prices.get(item.menu_item_id),
+      order_id: order.id, menu_item_id: item.menu_item_id, quantity: item.quantity, unit_price: prices.get(item.menu_item_id), customizations: Array.isArray(item.customizations) ? item.customizations.slice(0,10).map((v:any)=>({name:String(v.name||"").slice(0,60),choice:String(v.choice||"").slice(0,80),price:Math.max(0,Number(v.price||0))})) : [],
     }));
     const { error: itemsError } = await db.from("order_items").insert(orderLines);
     if (itemsError) {
@@ -66,7 +72,9 @@ export async function POST(req: Request) {
       throw itemsError;
     }
 
-    const response: any = { order_id: order.id, total };
+    await db.from("restaurant_tables").update({occupancy_status:"occupied"}).eq("id",tableRow.id);
+
+    const response: any = { order_id: order.id, total, subtotal, discount, coupon_code:couponCode };
     if (razorpayOrder) {
       response.razorpay = {
         key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, order_id: razorpayOrder.id,

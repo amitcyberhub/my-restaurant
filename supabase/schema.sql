@@ -4,7 +4,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text,
-  role text not null default 'waiter' check (role in ('admin','waiter','kitchen')),
+  role text not null default 'waiter' check (role in ('owner','manager','cashier','kitchen','waiter')),
   created_at timestamptz not null default now()
 );
 create table if not exists public.restaurant_tables (
@@ -100,7 +100,9 @@ alter table public.restaurant_settings enable row level security;
 drop policy if exists "Public read restaurant settings" on public.restaurant_settings;
 create policy "Public read restaurant settings" on public.restaurant_settings for select to anon,authenticated using(true);
 drop policy if exists "Admins manage restaurant settings" on public.restaurant_settings;
-create policy "Admins manage restaurant settings" on public.restaurant_settings for all to authenticated using(public.current_staff_role()='admin') with check(public.current_staff_role()='admin');
+drop policy if exists "Owner and manager manage restaurant settings" on public.restaurant_settings;
+drop policy if exists "Owner manages restaurant settings" on public.restaurant_settings;
+create policy "Owner manages restaurant settings" on public.restaurant_settings for all to authenticated using(public.current_staff_role()='owner') with check(public.current_staff_role()='owner');
 alter table public.profiles enable row level security;
 alter table public.restaurant_tables enable row level security;
 alter table public.menu_items enable row level security;
@@ -108,23 +110,23 @@ alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
 
 drop policy if exists "Public can read available menu" on public.menu_items;
-create policy "Public can read available menu" on public.menu_items for select to anon,authenticated using(is_available=true or public.current_staff_role()='admin');
+create policy "Public can read available menu" on public.menu_items for select to anon,authenticated using(is_available=true or public.current_staff_role() in ('owner','manager'));
 drop policy if exists "Admins manage menu" on public.menu_items;
-create policy "Admins manage menu" on public.menu_items for all to authenticated using(public.current_staff_role()='admin') with check(public.current_staff_role()='admin');
+create policy "Admins manage menu" on public.menu_items for all to authenticated using(public.current_staff_role() in ('owner','manager')) with check(public.current_staff_role() in ('owner','manager'));
 drop policy if exists "Staff read tables" on public.restaurant_tables;
-create policy "Staff read tables" on public.restaurant_tables for select to authenticated using(public.current_staff_role() in ('admin','waiter','kitchen'));
+create policy "Staff read tables" on public.restaurant_tables for select to authenticated using(public.current_staff_role() in ('owner','manager','waiter','kitchen','cashier'));
 drop policy if exists "Admins manage tables" on public.restaurant_tables;
-create policy "Admins manage tables" on public.restaurant_tables for all to authenticated using(public.current_staff_role()='admin') with check(public.current_staff_role()='admin');
+create policy "Admins manage tables" on public.restaurant_tables for all to authenticated using(public.current_staff_role() in ('owner','manager')) with check(public.current_staff_role() in ('owner','manager'));
 drop policy if exists "Staff read orders" on public.orders;
-create policy "Staff read orders" on public.orders for select to authenticated using(public.current_staff_role() in ('admin','waiter','kitchen'));
+create policy "Staff read orders" on public.orders for select to authenticated using(public.current_staff_role() in ('owner','manager','waiter','kitchen','cashier'));
 drop policy if exists "Staff update orders" on public.orders;
-create policy "Staff update orders" on public.orders for update to authenticated using(public.current_staff_role() in ('admin','waiter','kitchen')) with check(public.current_staff_role() in ('admin','waiter','kitchen'));
+create policy "Staff update orders" on public.orders for update to authenticated using(public.current_staff_role() in ('owner','manager','waiter','kitchen','cashier')) with check(public.current_staff_role() in ('owner','manager','waiter','kitchen','cashier'));
 drop policy if exists "Staff read order items" on public.order_items;
-create policy "Staff read order items" on public.order_items for select to authenticated using(public.current_staff_role() in ('admin','waiter','kitchen'));
+create policy "Staff read order items" on public.order_items for select to authenticated using(public.current_staff_role() in ('owner','manager','waiter','kitchen','cashier'));
 drop policy if exists "Staff read own profile" on public.profiles;
-create policy "Staff read own profile" on public.profiles for select to authenticated using(id=auth.uid() or public.current_staff_role()='admin');
+create policy "Staff read own profile" on public.profiles for select to authenticated using(id=auth.uid() or public.current_staff_role()='owner');
 drop policy if exists "Admins update profiles" on public.profiles;
-create policy "Admins update profiles" on public.profiles for update to authenticated using(public.current_staff_role()='admin') with check(public.current_staff_role()='admin');
+create policy "Admins update profiles" on public.profiles for update to authenticated using(public.current_staff_role()='owner') with check(public.current_staff_role()='owner');
 
 -- Sample menu (edit prices/items in the Admin dashboard after setup).
 create unique index if not exists menu_items_name_unique on public.menu_items (lower(name));
@@ -149,3 +151,24 @@ exception when duplicate_object then null; when undefined_object then null; end 
 do $$ begin
   alter publication supabase_realtime add table public.order_items;
 exception when duplicate_object then null; when undefined_object then null; end $$;
+
+-- Customer ordering notes and complaint management.
+alter table public.orders add column if not exists special_instructions text not null default '';
+create table if not exists public.restaurant_complaints (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null unique references public.orders(id) on delete cascade,
+  customer_name text not null,
+  customer_mobile text not null,
+  category text not null,
+  details text not null,
+  status text not null default 'pending' check (status in ('pending','in_progress','solved')),
+  resolution_notes text not null default '',
+  handled_by uuid references auth.users(id) on delete set null,
+  handled_by_role text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.restaurant_complaints enable row level security;
+drop policy if exists "Owner and manager read complaints" on public.restaurant_complaints;
+create policy "Owner and manager read complaints" on public.restaurant_complaints for select to authenticated
+using(public.current_staff_role() in ('owner','manager'));

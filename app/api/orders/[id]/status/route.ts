@@ -1,44 +1,31 @@
 import { NextResponse } from "next/server";
-import { canPerform, ORDER_ACTIONS, type OrderAction } from "../../../../../lib/permissions";
-import { errorResponse, HttpError, logActivity, requireRole } from "../../../../../lib/server-auth";
-
-export const runtime = "nodejs";
-
-// PATCH { status: "confirm_cash_paid" | "preparing" | "ready" | "delivered" | "cancelled" | "mark_refunded" }
-// The role comes from the database. canPerform() decides what each role may do.
+import { requireRole } from "../../../../../lib/server-auth";
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const { user, role, db } = await requireRole(req, ["owner", "manager", "waiter", "kitchen", "cashier"]);
+    const { role, db } = await requireRole(req, ["owner", "manager", "cashier", "waiter", "kitchen"]);
     const { id } = await params;
-    const body = await req.json().catch(() => ({}));
-    const action = body?.status as OrderAction;
-    if (!ORDER_ACTIONS.includes(action)) throw new HttpError(400, "Invalid status.");
-
-    const { data: order, error: oe } = await db.from("orders").select("status,payment_status,payment_method,eta_minutes").eq("id", id).maybeSingle();
-    if (oe) throw oe;
-    if (!order) throw new HttpError(404, "Order not found.");
-
-    const check = canPerform(role, action, order);
-    if (!check.ok) throw new HttpError(check.code === "forbidden" ? 403 : 409, check.reason || "Not allowed.");
-
-    let patch: Record<string, unknown>;
-    switch (action) {
-      case "confirm_cash_paid": patch = { payment_status: "paid", status: "new" }; break;
-      case "preparing": {
-        const eta = Math.max(1, Math.min(240, Number(order.eta_minutes || 20)));
-        patch = { status: "preparing", estimated_ready_at: new Date(Date.now() + eta * 60000).toISOString() };
-        break;
-      }
-      case "mark_refunded": patch = { payment_status: "refunded", status: "cancelled" }; break;
-      default: patch = { status: action };
+    const { status } = await req.json();
+    const { data: existing, error: readError } = await db.from("orders").select("payment_status,payment_method,eta_minutes").eq("id", id).single();
+    if (readError || !existing) return NextResponse.json({ error: "Order not found." }, { status: 404 });
+    if (status === "confirm_cash_paid") {
+      if (!["cashier", "owner"].includes(role)) return NextResponse.json({ error: "Only Cashier or Owner can confirm cash payment." }, { status: 403 });
+      if (existing.payment_method !== "cash") return NextResponse.json({ error: "This is not a cash order." }, { status: 400 });
+      const { error } = await db.from("orders").update({ payment_status: "paid", status: "new" }).eq("id", id).eq("payment_status", "pending");
+      if (error) throw error;
+      return NextResponse.json({ ok: true });
     }
-
-    // Compare-and-set: only update if nobody changed the order since we read it (two staff tapping at once).
-    const { data: updated, error: ue } = await db.from("orders").update(patch).eq("id", id).eq("status", order.status).eq("payment_status", order.payment_status).select("id");
-    if (ue) throw ue;
-    if (!updated?.length) throw new HttpError(409, "This order was just updated by someone else. Refresh and try again.");
-
-    await logActivity(db, { user_id: user.id, action: `order_${action}`, order_id: id, details: { from_status: order.status, from_payment: order.payment_status } });
+    if (existing.payment_status !== "paid") return NextResponse.json({ error: "Payment must be confirmed before kitchen preparation." }, { status: 409 });
+    if (!["new","preparing","ready","delivered","cancelled"].includes(status)) return NextResponse.json({ error: "Invalid status." }, { status: 400 });
+    if (role === "kitchen" && !["preparing","ready"].includes(status)) return NextResponse.json({ error: "Kitchen staff can only update preparation status." }, { status: 403 });
+    if (role === "waiter" && status !== "delivered") return NextResponse.json({ error: "Waiter can only mark a ready order delivered." }, { status: 403 });
+    if (role === "manager" && status === "confirm_cash_paid") return NextResponse.json({ error: "Cashier confirmation required." }, { status: 403 });
+    const patch: any = { status };
+    if (status === "preparing") {
+      const eta = Math.max(1, Math.min(240, Number(existing.eta_minutes || 20)));
+      patch.estimated_ready_at = new Date(Date.now() + eta * 60000).toISOString();
+    }
+    const { error } = await db.from("orders").update(patch).eq("id", id);
+    if (error) throw error;
     return NextResponse.json({ ok: true });
-  } catch (e) { return errorResponse(e, "Update failed."); }
+  } catch (e: any) { return NextResponse.json({ error: e.message || "Update failed." }, { status: 401 }); }
 }
