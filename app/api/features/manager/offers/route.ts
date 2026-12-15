@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { requireRole, HttpError } from "../../../../../lib/server-auth";
 
@@ -15,14 +14,21 @@ function handleError(error: any, label: string) {
     error instanceof HttpError ? error.status : 500;
 
   return NextResponse.json(
-    {
-      error:
-        error instanceof HttpError
-          ? error.message
-          : "Server error. Please check Vercel Function Logs.",
-    },
-    { status }
-  );
+  {
+    error: error instanceof HttpError
+      ? error.message
+      : "Database operation failed.",
+    debug: error instanceof HttpError
+      ? undefined
+      : {
+          message: error?.message,
+          code: error?.code,
+          details: error?.details,
+          hint: error?.hint,
+        },
+  },
+  { status }
+);
 }
 
 export async function GET(req: Request) {
