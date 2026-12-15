@@ -11,7 +11,7 @@ export async function GET(req: Request) {
     const filtered = (data || []).filter((o: any) => {
       if (role === "owner" || role === "manager") return true;
       if (role === "cashier") return o.payment_method === "cash";
-      if (role === "kitchen") return o.payment_status === "paid" && ["new", "accepted", "preparing"].includes(o.status);
+    if (role === "kitchen") return o.payment_status === "paid" && ["new", "preparing"].includes(o.status);
       return o.status === "ready";
     });
     return NextResponse.json({ orders: filtered });

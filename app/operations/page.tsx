@@ -150,7 +150,7 @@ export default function Operations() {
   const completed = count("delivered");
   const stats = supervisor ? [
     ["Total Orders", orders.length], ["New Orders", count("new") + count("awaiting_cash") + count("pending_payment")],
-    ["Preparing", count("preparing") + count("accepted")], ["Ready", count("ready")],
+    ["Preparing", count("preparing")], ["Ready", count("ready")],
     ["Completed Orders", completed], ["Pending Complaints", pendingComplaints]
   ] : role === "cashier" ? [["Cash Orders", orders.length], ["Cash Due", orders.filter(o => o.payment_status === "pending").length], ["Payment Received", orders.filter(o => o.payment_status === "paid").length]] :
     role === "kitchen" ? [["Kitchen Queue", orders.length], ["New", count("new")], ["Preparing", count("preparing")]] :
@@ -197,7 +197,26 @@ export default function Operations() {
         <div className="cart-row"><b>Total</b><b>₹{Number(o.total).toFixed(0)}</b></div>
         {o.payment_method === "cash" && o.payment_status === "pending" && (role === "cashier" || owner) && <button className="btn" disabled={!!busy} onClick={() => action(o.id,"confirm_cash")}>Confirm cash collected</button>}
         {o.payment_status === "paid" && o.status === "new" && (role === "kitchen" || supervisor) && <button className="btn" disabled={!!busy} onClick={() => action(o.id,"accept")}>Accept Order</button>}
-        {o.payment_status === "paid" && o.status === "accepted" && (role === "kitchen" || supervisor) && <div><label>Preparation time (minutes)</label><input type="number" min="1" max="240" value={eta} placeholder={String(o.eta_minutes||20)} onChange={e=>setEta(e.target.value)}/><button className="btn" disabled={!!busy} onClick={() => action(o.id,"preparing")}>Start Preparing</button></div>}
+        {o.payment_status === "paid" && o.status === "new" && (role === "kitchen" || supervisor) && (
+  <div>
+    <label>Preparation time (minutes)</label>
+    <input
+      type="number"
+      min="1"
+      max="240"
+      value={eta}
+      placeholder={String(o.eta_minutes || 20)}
+      onChange={e => setEta(e.target.value)}
+    />
+    <button
+      className="btn"
+      disabled={!!busy}
+      onClick={() => action(o.id, "accept")}
+    >
+      Accept Order & Start Preparing
+    </button>
+  </div>
+)}
         {o.payment_status === "paid" && o.status === "preparing" && (role === "kitchen" || supervisor) && <button className="btn" disabled={!!busy} onClick={() => action(o.id,"ready")}>Food Ready</button>}
         {o.status === "ready" && (role === "waiter" || supervisor) && <button className="btn" disabled={!!busy} onClick={() => action(o.id,"delivered")}>Mark Delivered</button>}
         {supervisor && o.status !== "delivered" && o.status !== "cancelled" && <button className="btn" style={{ marginTop: 8 }} disabled={!!busy} onClick={() => action(o.id,"cancel")}>Cancel Order</button>}
