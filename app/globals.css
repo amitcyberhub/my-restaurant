@@ -98,3 +98,10 @@
 .page:has(.admin-grid) input[type=checkbox]{width:17px;height:17px;accent-color:#70439a;vertical-align:middle}
 @media(max-width:680px){.page:has(.admin-grid),.page:has(.order-grid),.page:has(.login-wrap){padding:22px 13px 55px}.page:has(.admin-grid) .panel,.page:has(.order-grid) .panel,.page:has(.order-grid) .order-card,.page:has(.login-wrap) .panel{padding:16px;border-radius:17px}.page:has(.admin-grid) .btn,.page:has(.order-grid) .btn,.page:has(.login-wrap) .btn{min-height:42px;padding:10px 14px}.page:has(.order-grid) .page-head>div{display:flex;gap:8px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.page:has(.admin-grid) *,.page:has(.order-grid) *,.page:has(.login-wrap) *{transition:none!important;animation:none!important}}
+
+/* Dedicated kitchen display glass treatment */
+.page:has(.grid) .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:17px}
+.page:has(.grid) .grid>.panel{background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,255,255,.56));border:1px solid #fff;border-radius:21px;box-shadow:0 16px 42px rgba(54,24,83,.1),inset 0 1px 0 #fff;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .2s ease,box-shadow .2s ease}
+.page:has(.grid) .grid>.panel:hover{transform:translateY(-3px);box-shadow:0 20px 48px rgba(54,24,83,.16)}
+.page:has(.grid) .grid>.panel h2{font-family:'Playfair Display',Georgia,serif;color:#32134f}
+.page:has(.grid) .grid>.panel .btn{border:0;border-radius:13px;padding:12px 18px;background:linear-gradient(135deg,#70439a,#32134f);color:#fff;font-weight:750;box-shadow:0 8px 20px #32134f28}
