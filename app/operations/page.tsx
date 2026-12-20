@@ -169,15 +169,29 @@ export default function Operations() {
     </div>
     {msg && <p className="notice">{msg}</p>}
 
-    {supervisor && <div className="admin-grid">
-      <Link className="panel" href="/manager-control"><h2>Restaurant Management</h2><p className="muted">Menu, tables, QR codes and availability</p></Link>
-      {owner && <Link className="panel" href="/manager-settings"><h2>Receipt Settings</h2><p className="muted">Receipt restaurant name, address and contact details</p></Link>}
-      <Link className="panel" href="/manager-reports"><h2>Reports & Reviews</h2><p className="muted">Sales, staff activity and customer ratings</p></Link>
-      {owner && <Link className="panel" href="/manager-growth"><h2>Growth Studio</h2><p className="muted">Owner-only homepage settings, offers and coupons</p></Link>}
-      {owner && <Link className="panel" href="/staff-management"><h2>Staff & Permissions</h2><p className="muted">Create staff roles and control access</p></Link>}
-    </div>}
+    {supervisor && <section className="management-hub">
+      <div className="management-section-heading"><span className="eyebrow">WORKSPACE · {owner ? "OWNER CONTROL" : "MANAGER ACCESS"}</span><h2>{owner ? "Management Control Center" : "Manager Workspace"}</h2><p className="muted">{owner ? "Every restaurant operation, team and business setting in one place." : "Daily restaurant operations and team coordination with assigned access."}</p></div>
+      <div className="management-group">
+        <div className="management-group-title"><span>01</span><div><h3>Daily Operations</h3><p>Live orders, tables and business reporting</p></div></div>
+        <div className="management-cards">
+          <Link className="management-card management-card-featured" href="#live-orders"><span className="management-icon">↗</span><small>LIVE · QR SCAN & ORDER</small><h3>QR Order Management</h3><p>Monitor incoming table orders, accept orders and follow kitchen-to-table status.</p><b>Open live orders →</b></Link>
+          <Link className="management-card" href="/manager-control"><span className="management-icon">▦</span><small>TABLES · MENU · QR</small><h3>Restaurant & Table Management</h3><p>Manage menu availability, table status, table QR codes and dining operations.</p><b>Manage restaurant →</b></Link>
+          <Link className="management-card" href="/manager-reports"><span className="management-icon">▤</span><small>INSIGHTS</small><h3>Reports & Reviews</h3><p>Review sales, order performance, staff activity and customer feedback.</p><b>View reports →</b></Link>
+        </div>
+      </div>
+      {owner && <div className="management-group management-owner-group">
+        <div className="management-group-title"><span>02</span><div><h3>Owner Settings & Control</h3><p>Restricted settings that only the restaurant owner can change</p></div></div>
+        <div className="management-cards">
+          <Link className="management-card" href="/manager-control"><span className="management-icon">⌘</span><small>QR CONFIGURATION</small><h3>QR Scan Order Settings</h3><p>Open table and QR controls. Dedicated order-rule settings still need their own backend configuration.</p><b>Open QR controls →</b></Link>
+          <Link className="management-card" href="/manager-settings"><span className="management-icon">⚙</span><small>RECEIPT & BUSINESS</small><h3>Receipt Settings</h3><p>Update restaurant details printed on customer receipts.</p><b>Open settings →</b></Link>
+          <Link className="management-card" href="/manager-growth"><span className="management-icon">✦</span><small>WEBSITE CONTENT</small><h3>Growth Studio</h3><p>Manage homepage content, offers and coupons.</p><b>Open growth studio →</b></Link>
+          <Link className="management-card" href="/staff-management"><span className="management-icon">♙</span><small>TEAM & ACCESS</small><h3>Staff Management</h3><p>Assign staff roles and manage access to restaurant workspaces.</p><b>Manage staff →</b></Link>
+        </div>
+      </div>}
+      {manager && <div className="management-note"><b>Manager access:</b> You can handle daily operations and reporting. Owner-only business settings, QR configuration and staff permission changes remain restricted.</div>}
+    </section>}
 
-    <h2>Important Information · {supervisor ? "All Orders" : "My Work"}</h2>
+    <h2 id="live-orders" className="operations-section-title">Important Information · {supervisor ? "All Orders" : "My Work"}</h2>
     <div className="admin-grid">
       {stats.map(([label, value]) => <div className="panel" key={String(label)}><p className="muted">{label}</p><h2 style={{ margin: 0 }}>{value}</h2></div>)}
     </div>
