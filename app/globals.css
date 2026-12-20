@@ -105,3 +105,18 @@
 .page:has(.grid) .grid>.panel:hover{transform:translateY(-3px);box-shadow:0 20px 48px rgba(54,24,83,.16)}
 .page:has(.grid) .grid>.panel h2{font-family:'Playfair Display',Georgia,serif;color:#32134f}
 .page:has(.grid) .grid>.panel .btn{border:0;border-radius:13px;padding:12px 18px;background:linear-gradient(135deg,#70439a,#32134f);color:#fff;font-weight:750;box-shadow:0 8px 20px #32134f28}
+
+/* Purple Basil menu masthead + emotional welcome */
+.menu-brand{gap:13px}
+.brand-logo{width:54px;height:54px;object-fit:contain;display:block;flex:0 0 auto}
+.menu-brand>span{font-family:'Playfair Display',Georgia,serif;font-size:25px;letter-spacing:-.4px;color:#32134f}
+.menu-brand small{font-family:'DM Sans',Arial,sans-serif;font-size:8px;letter-spacing:2px;color:#8a729b;margin-top:6px}
+.menu-welcome{position:relative;overflow:hidden;padding:clamp(24px,4vw,42px);background:radial-gradient(circle at 92% 8%,rgba(205,174,235,.42),transparent 32%),linear-gradient(135deg,rgba(255,255,255,.96),rgba(246,237,252,.86));border:1px solid #eadcf3;border-radius:22px;box-shadow:0 16px 40px rgba(65,35,88,.08)}
+.menu-welcome:after{content:"♥";position:absolute;right:clamp(20px,5vw,60px);bottom:-36px;font-size:170px;line-height:1;color:rgba(126,79,157,.07);font-family:Georgia,serif;pointer-events:none}
+.menu-welcome h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,5vw,54px);line-height:1.1;color:#32134f;margin:14px 0}
+.menu-welcome h1 em{color:#9669b8;font-weight:600}
+.menu-welcome>p{font-size:14px;max-width:600px}
+.menu-welcome-note{position:relative;z-index:1;margin-top:20px;color:#74558b;font:italic 600 16px 'Playfair Display',Georgia,serif}
+.menu-welcome-note span{color:#b36c9d;margin-left:5px}
+.page-head .brand-logo{width:58px;height:58px}
+@media(max-width:600px){.page-head{align-items:center;gap:10px}.menu-brand>span{font-size:20px}.menu-brand .brand-logo{width:46px;height:46px}.menu-welcome{padding:23px 19px}.menu-welcome:after{font-size:115px;bottom:-24px}.menu-welcome-note{font-size:14px;max-width:85%}}
