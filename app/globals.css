@@ -54,3 +54,18 @@
 .experience-actions{display:flex;gap:22px;align-items:center;margin-top:28px}
 @media(max-width:900px){.category-image-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:500px){.category-image-grid{gap:10px}.category-image-card,.category-image-card img{min-height:145px}.category-image-card>span{font-size:17px;padding:28px 11px 11px}.experience-grid{grid-template-columns:1fr}.experience-card>img{height:210px}.experience-actions{align-items:flex-start;flex-direction:column}}
+
+/* Emotional quote moments */
+.quote-moments{padding-top:72px;padding-bottom:76px}
+.quote-moments-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:18px;align-items:stretch}
+.quote-moment{position:relative;min-height:330px;border-radius:16px;overflow:hidden;background:#241032;isolation:isolate}
+.quote-moment>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s ease}
+.quote-moment:hover>img{transform:scale(1.045)}
+.quote-moment:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#170b2410 12%,#170b24d9 100%);z-index:-1}
+.quote-moment>div{position:absolute;left:0;right:0;bottom:0;padding:25px 23px;color:#fff}
+.quote-moment .eyebrow{color:#e7c68b;font-size:10px;letter-spacing:2px}
+.quote-moment blockquote{margin:13px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,2.2vw,29px);line-height:1.25;font-weight:600}
+.quote-moment-large{min-height:390px}
+.quote-moment-large blockquote{font-size:clamp(27px,3vw,42px);max-width:620px}
+@media(max-width:850px){.quote-moments-grid{grid-template-columns:1fr 1fr}.quote-moment-large{grid-column:1/-1;min-height:340px}}
+@media(max-width:520px){.quote-moments{padding-top:48px;padding-bottom:52px}.quote-moments-grid{grid-template-columns:1fr;gap:13px}.quote-moment,.quote-moment-large{grid-column:auto;min-height:280px}.quote-moment-large{min-height:340px}.quote-moment>div{padding:20px}}
