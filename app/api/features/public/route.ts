@@ -9,13 +9,20 @@ export async function GET(){
    db.from("restaurant_reviews").select("id,customer_name,food_quality,food_taste,service_rating,value_rating,comment,created_at").order("created_at",{ascending:false}).limit(12),
    db.from("restaurant_offers").select("code,title,description,discount_type,discount_value,min_order,max_discount,starts_at,ends_at").eq("is_active",true),
    db.from("restaurant_tables").select("table_number,occupancy_status,is_active").eq("is_active",true).order("table_number"),
-   db.from("order_items").select("menu_item_id,quantity,orders!inner(payment_status)").eq("orders.payment_status","paid")
+   db.from("menu_item_sales_summary").select("menu_item_id,sold_quantity")
   ]);
-  if(se||ie||re||oe||te||saleError) throw se||ie||re||oe||te||saleError;
+  if(se||ie||re||oe||te) throw se||ie||re||oe||te;
+  // Backward-compatible fallback until the additive performance migration is applied.
+  let salesRows:any[] = sales || [];
+  if(saleError){
+   const {data:legacySales,error:legacySalesError}=await db.from("order_items").select("menu_item_id,quantity,orders!inner(payment_status)").eq("orders.payment_status","paid");
+   if(legacySalesError) throw legacySalesError;
+   salesRows=legacySales||[];
+  }
   const now=Date.now();
   const liveOffers=(offers||[]).filter((o:any)=>(!o.starts_at||new Date(o.starts_at).getTime()<=now)&&(!o.ends_at||new Date(o.ends_at).getTime()>=now));
   const available=(items||[]).filter((x:any)=>x.stock_quantity===null||x.stock_quantity>0);
-  const sold=new Map<string,number>();for(const line of sales||[])sold.set(line.menu_item_id,(sold.get(line.menu_item_id)||0)+Number(line.quantity));
+  const sold=new Map<string,number>();for(const line of salesRows||[])sold.set(line.menu_item_id,(sold.get(line.menu_item_id)||0)+Number(line.sold_quantity??line.quantity??0));
   const best=available.slice().sort((a:any,b:any)=>(sold.get(b.id)||0)-(sold.get(a.id)||0));
   return NextResponse.json({settings,items:available,reviews:reviews||[],offers:liveOffers,tables:tables||[],best_sellers:best.slice(0,20),new_dishes:available.filter((x:any)=>x.is_new).slice(0,8)});
  } catch (e: any) {
