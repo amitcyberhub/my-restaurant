@@ -69,3 +69,32 @@
 .quote-moment-large blockquote{font-size:clamp(27px,3vw,42px);max-width:620px}
 @media(max-width:850px){.quote-moments-grid{grid-template-columns:1fr 1fr}.quote-moment-large{grid-column:1/-1;min-height:340px}}
 @media(max-width:520px){.quote-moments{padding-top:48px;padding-bottom:52px}.quote-moments-grid{grid-template-columns:1fr;gap:13px}.quote-moment,.quote-moment-large{grid-column:auto;min-height:280px}.quote-moment-large{min-height:340px}.quote-moment>div{padding:20px}}
+
+/* PURPLE BASIL — premium liquid-glass staff workspace */
+.page:has(.admin-grid),.page:has(.order-grid),.page:has(.login-wrap){position:relative;isolation:isolate;max-width:1440px;min-height:100vh;padding:34px clamp(16px,4vw,54px) 80px;background:radial-gradient(ellipse at 8% 0%,#ead8ff 0,transparent 34%),radial-gradient(ellipse at 92% 8%,#d9c4f4 0,transparent 30%),linear-gradient(145deg,#f8f5fc,#eee8f7 55%,#f9f6fc);color:#281638}
+.page:has(.admin-grid) .panel,.page:has(.order-grid) .panel,.page:has(.login-wrap) .panel,.page:has(.order-grid) .order-card{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.54));border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 16px 44px rgba(54,24,83,.09),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.page:has(.admin-grid) .panel:hover,.page:has(.order-grid) .panel:hover,.page:has(.order-grid) .order-card:hover{transform:translateY(-2px);box-shadow:0 20px 52px rgba(54,24,83,.14),inset 0 1px 0 #fff;border-color:#d9c2f0}
+.page:has(.admin-grid) h1,.page:has(.order-grid) h1,.page:has(.login-wrap) h1{color:#2c1640;font-family:'Playfair Display',Georgia,serif;letter-spacing:-.8px}
+.page:has(.admin-grid) h2,.page:has(.order-grid) h2,.page:has(.login-wrap) h2{color:#38204f}
+.page:has(.admin-grid) .eyebrow,.page:has(.order-grid) .eyebrow,.page:has(.login-wrap) .eyebrow{color:#9162b5}
+.page:has(.admin-grid) .admin-grid,.page:has(.order-grid) .admin-grid{gap:17px}
+.page:has(.admin-grid) .btn,.page:has(.order-grid) .btn,.page:has(.login-wrap) .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:11px 19px;border:1px solid rgba(255,255,255,.34);border-radius:13px;background:linear-gradient(135deg,#70439a,#42205f 58%,#32134f);color:#fff;font-weight:750;font-size:12px;letter-spacing:.15px;box-shadow:0 8px 20px rgba(64,31,92,.2),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.page:has(.admin-grid) .btn:hover,.page:has(.order-grid) .btn:hover,.page:has(.login-wrap) .btn:hover{transform:translateY(-2px);filter:brightness(1.09);box-shadow:0 12px 26px rgba(64,31,92,.28),inset 0 1px 0 rgba(255,255,255,.3)}
+.page:has(.admin-grid) .btn:active,.page:has(.order-grid) .btn:active,.page:has(.login-wrap) .btn:active{transform:translateY(0) scale(.98)}
+.page:has(.admin-grid) .btn:disabled,.page:has(.order-grid) .btn:disabled,.page:has(.login-wrap) .btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.page:has(.admin-grid) input:not([type=checkbox]):not([type=file]),.page:has(.admin-grid) select,.page:has(.admin-grid) textarea,.page:has(.order-grid) input,.page:has(.order-grid) select,.page:has(.order-grid) textarea,.page:has(.login-wrap) input,.page:has(.login-wrap) select{width:100%;min-height:44px;margin:7px 0 15px;padding:12px 14px;border:1px solid rgba(115,78,145,.2);border-radius:12px;background:rgba(255,255,255,.78);color:#2d1b3e;box-shadow:inset 0 2px 5px rgba(57,30,79,.035);outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.page:has(.admin-grid) input:focus,.page:has(.admin-grid) select:focus,.page:has(.admin-grid) textarea:focus,.page:has(.order-grid) input:focus,.page:has(.order-grid) textarea:focus,.page:has(.login-wrap) input:focus{border-color:#9669bb;box-shadow:0 0 0 4px rgba(150,105,187,.13)}
+.page:has(.admin-grid) label,.page:has(.order-grid) label,.page:has(.login-wrap) label{display:block;color:#513b62;font-size:11px;font-weight:750;letter-spacing:.2px}
+.page:has(.admin-grid) .cart-row,.page:has(.order-grid) .cart-row{padding:13px 3px;border-bottom:1px solid rgba(104,72,130,.12)}
+.page:has(.order-grid) .order-card{padding:20px;overflow:hidden}
+.page:has(.order-grid) .status{padding:7px 11px;border:1px solid #d9c3ec;background:#f0e6fa;color:#643b83;border-radius:999px;font-size:9px;letter-spacing:.6px}
+.page:has(.admin-grid) .notice,.page:has(.order-grid) .notice,.page:has(.login-wrap) .notice{border:1px solid #ddc8ef;border-radius:13px;background:rgba(246,237,255,.9);color:#55346f;padding:13px 16px}
+.page:has(.admin-grid) a:not(.btn),.page:has(.order-grid) a:not(.btn),.page:has(.login-wrap) a:not(.btn){color:#70439a;font-weight:700}
+.page:has(.admin-grid) a:not(.btn):hover,.page:has(.order-grid) a:not(.btn):hover{color:#32134f}
+.page:has(.order-grid) .page-head{gap:14px;flex-wrap:wrap}
+.page:has(.admin-grid) .page-head,.page:has(.order-grid) .page-head{margin-bottom:24px}
+.page:has(.admin-grid) .muted,.page:has(.order-grid) .muted,.page:has(.login-wrap) .muted{color:#786b83}
+.page:has(.admin-grid) input[type=file]{max-width:100%;padding:10px;border:1px dashed #bca2d2;border-radius:12px;background:#faf7fd}
+.page:has(.admin-grid) input[type=checkbox]{width:17px;height:17px;accent-color:#70439a;vertical-align:middle}
+@media(max-width:680px){.page:has(.admin-grid),.page:has(.order-grid),.page:has(.login-wrap){padding:22px 13px 55px}.page:has(.admin-grid) .panel,.page:has(.order-grid) .panel,.page:has(.order-grid) .order-card,.page:has(.login-wrap) .panel{padding:16px;border-radius:17px}.page:has(.admin-grid) .btn,.page:has(.order-grid) .btn,.page:has(.login-wrap) .btn{min-height:42px;padding:10px 14px}.page:has(.order-grid) .page-head>div{display:flex;gap:8px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.page:has(.admin-grid) *,.page:has(.order-grid) *,.page:has(.login-wrap) *{transition:none!important;animation:none!important}}
