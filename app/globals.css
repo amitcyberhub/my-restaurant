@@ -178,3 +178,33 @@
 #place-order{scroll-margin-top:24px;position:sticky;top:18px}
 .menu-layout:not(:has(#place-order)){grid-template-columns:1fr}
 @media(max-width:760px){#place-order{position:static}.menu-layout:has(#place-order){grid-template-columns:1fr}}
+
+
+/* Purple Basil — separated premium liquid-glass management workspaces */
+.management-hub{display:grid;gap:30px;margin:30px 0 38px}
+.management-section-heading{padding:5px 2px 0}
+.management-section-heading h2{font:600 clamp(27px,3.3vw,39px)/1.15 'Playfair Display',Georgia,serif;margin:10px 0 7px;color:#32134f}
+.management-section-heading>p{margin:0;color:#786b83;font-size:13px}
+.management-group{position:relative;padding:23px;border:1px solid rgba(255,255,255,.88);border-radius:25px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(246,239,252,.5));box-shadow:0 18px 48px rgba(54,24,83,.07),inset 0 1px 0 #fff;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.management-group-title{display:flex;align-items:center;gap:14px;margin-bottom:19px}
+.management-group-title>span{display:grid;place-items:center;flex:0 0 39px;height:39px;border:1px solid #dfcce9;border-radius:13px;background:linear-gradient(145deg,#fff,#eee2f7);color:#70439a;font-size:11px;font-weight:850;box-shadow:0 6px 15px #32134f0d}
+.management-group-title h3{margin:0;color:#32134f;font:600 22px 'Playfair Display',Georgia,serif}
+.management-group-title p{margin:4px 0 0;color:#81738c;font-size:11px}
+.management-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.management-card{position:relative;display:flex;min-height:205px;flex-direction:column;align-items:flex-start;padding:20px;border:1px solid rgba(255,255,255,.94);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(250,246,253,.69));box-shadow:0 10px 28px rgba(54,24,83,.065),inset 0 1px 0 #fff;color:#32134f!important;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.management-card:before{content:"";position:absolute;width:130px;height:130px;right:-65px;top:-68px;border-radius:50%;background:radial-gradient(circle,#c9a9df55,transparent 70%);pointer-events:none}
+.management-card:hover{transform:translateY(-4px);border-color:#cdb4df;box-shadow:0 18px 38px rgba(54,24,83,.13),inset 0 1px 0 #fff}
+.management-icon{display:grid;place-items:center;width:39px;height:39px;margin-bottom:15px;border:1px solid #e5d6ef;border-radius:13px;background:linear-gradient(145deg,#fff,#eee4f6);color:#70439a;font-size:19px;box-shadow:0 5px 14px #32134f0c}
+.management-card>small{color:#9a78b2;font-size:9px;font-weight:850;letter-spacing:1.1px}
+.management-card h3{margin:8px 0;color:#32134f;font:600 19px/1.2 'Playfair Display',Georgia,serif}
+.management-card p{margin:0 0 17px;color:#796c83;font-size:11px;line-height:1.65}
+.management-card>b{margin-top:auto;color:#70439a;font-size:11px}
+.management-card-featured{background:radial-gradient(circle at 100% 0%,#a57bc34a,transparent 44%),linear-gradient(145deg,#fff,#f0e6f8);border-color:#dac6e9}
+.management-owner-group{background:linear-gradient(135deg,rgba(247,240,252,.83),rgba(255,255,255,.58));border-color:#e4d4ee}
+.management-owner-group .management-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.management-note{padding:15px 18px;border:1px solid #dfcce9;border-radius:15px;background:rgba(246,237,255,.78);color:#614477;font-size:12px;line-height:1.65}
+.operations-section-title{scroll-margin-top:20px;margin-top:32px}
+@media(max-width:1050px){.management-owner-group .management-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.management-hub{gap:20px;margin:23px 0 30px}.management-group{padding:16px;border-radius:19px}.management-cards,.management-owner-group .management-cards{grid-template-columns:1fr 1fr;gap:10px}.management-card{min-height:195px;padding:15px;border-radius:16px}.management-card h3{font-size:17px}.management-card p{font-size:10px}.management-group-title h3{font-size:20px}}
+@media(max-width:420px){.management-cards,.management-owner-group .management-cards{grid-template-columns:1fr}.management-card{min-height:160px}.management-icon{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.management-card{transition:none}}
