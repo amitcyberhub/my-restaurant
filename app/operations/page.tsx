@@ -176,7 +176,8 @@ export default function Operations() {
         <div className="management-cards">
           <Link className="management-card management-card-featured" href="#live-orders"><span className="management-icon">↗</span><small>LIVE · QR SCAN & ORDER</small><h3>QR Order Management</h3><p>Monitor incoming table orders, accept orders and follow kitchen-to-table status.</p><b>Open live orders →</b></Link>
           <Link className="management-card" href="/manager-control"><span className="management-icon">▦</span><small>TABLES · MENU · QR</small><h3>Restaurant & Table Management</h3><p>Manage menu availability, table status, table QR codes and dining operations.</p><b>Manage restaurant →</b></Link>
-          <Link className="management-card" href="/admin/photos"><span className="management-icon">▧</span><small>HOMEPAGE · PHOTO GALLERY</small><h3>Photo Manager</h3><p>Upload real restaurant photos, auto-compress to WebP, publish or hide homepage gallery images.</p><b>Manage photos →</b></Link>\n          <Link className="management-card" href="/manager-reports"><span className="management-icon">▤</span><small>INSIGHTS</small><h3>Reports & Reviews</h3><p>Review sales, order performance, staff activity and customer feedback.</p><b>View reports →</b></Link>
+          <Link className="management-card" href="/admin/photos"><span className="management-icon">▧</span><small>HOMEPAGE · PHOTO GALLERY</small><h3>Photo Manager</h3><p>Upload real restaurant photos, auto-compress to WebP, publish or hide homepage gallery images.</p><b>Manage photos →</b></Link>
+          <Link className="management-card" href="/manager-reports"><span className="management-icon">▤</span><small>INSIGHTS</small><h3>Reports & Reviews</h3><p>Review sales, order performance, staff activity and customer feedback.</p><b>View reports →</b></Link>
         </div>
       </div>
       {owner && <div className="management-group management-owner-group">
