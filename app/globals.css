@@ -37,3 +37,20 @@
 .experience-card p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.experience-actions{display:flex;align-items:center;gap:22px;margin-top:28px}
 @media(max-width:900px){.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visit-map{width:40%}}
 @media(max-width:600px){.brand-logo{width:45px;height:45px}.experience-grid{grid-template-columns:1fr}.experience-card img{height:210px}.visit{display:block}.visit-map{width:100%;margin-top:28px}.experience-actions{align-items:flex-start;flex-direction:column}}
+
+/* Purple Basil image-led menu showcase */
+.category-image-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.category-image-card{position:relative;display:block;min-height:190px;border-radius:15px;overflow:hidden;background:#32134f;box-shadow:0 10px 28px #32134f18}
+.category-image-card img{width:100%;height:100%;min-height:190px;object-fit:cover;display:block;transition:transform .45s ease;filter:brightness(.82)}
+.category-image-card:hover img{transform:scale(1.07);filter:brightness(.72)}
+.category-image-card>span{position:absolute;inset:auto 0 0;padding:34px 16px 15px;background:linear-gradient(transparent,#210d2c);color:#fff;font:600 20px 'Playfair Display',serif;display:flex;align-items:end;justify-content:space-between}
+.category-image-card b{font:700 10px 'DM Sans',sans-serif;letter-spacing:.5px;color:#f3d48d}
+.experience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.experience-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 25px #32134f0b}
+.experience-card>img{display:block;width:100%;height:190px;object-fit:cover}
+.experience-card>div{padding:17px}
+.experience-card h3{font:600 20px 'Playfair Display',serif;margin:10px 0}
+.experience-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.experience-actions{display:flex;gap:22px;align-items:center;margin-top:28px}
+@media(max-width:900px){.category-image-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.category-image-grid{gap:10px}.category-image-card,.category-image-card img{min-height:145px}.category-image-card>span{font-size:17px;padding:28px 11px 11px}.experience-grid{grid-template-columns:1fr}.experience-card>img{height:210px}.experience-actions{align-items:flex-start;flex-direction:column}}
