@@ -146,3 +146,14 @@
 .menu-search-clear{flex:0 0 28px;width:28px;height:28px;border:0;border-radius:50%;background:#eee5f5;color:#56366e;font-size:20px;line-height:1;cursor:pointer}
 .menu-search:focus-within{border-color:#9870b6;box-shadow:0 0 0 4px rgba(152,112,182,.13)}
 .menu-category-tabs .btn{touch-action:manipulation}
+
+/* Final menu interaction and hero visibility fixes */
+.menu-filter-bar,.menu-category-tabs,.menu-search{position:relative;z-index:5;pointer-events:auto}
+.menu-search{display:flex!important;align-items:center;min-height:48px;flex:1 1 320px;cursor:text;touch-action:pan-y}
+.menu-search input{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:6!important;width:100%!important;min-width:0!important;min-height:44px!important;height:44px!important;pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;touch-action:manipulation!important;color:#32134f!important;background:transparent!important;font-size:16px!important}
+.menu-search input:focus{outline:none!important}
+.menu-hero-image{display:block!important;position:relative!important;min-height:240px;background:#32134f url("https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat!important;overflow:hidden}
+.menu-hero-image>img{display:block!important;visibility:visible!important;opacity:1!important;position:absolute;inset:0;width:100%;height:100%;min-height:240px;object-fit:cover;z-index:0}
+.menu-hero-image:after{z-index:1;pointer-events:none}
+.menu-hero-caption{z-index:2}
+.menu-category-tabs .btn{position:relative;z-index:6;pointer-events:auto;cursor:pointer}
