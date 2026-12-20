@@ -157,3 +157,24 @@
 .menu-hero-image:after{z-index:1;pointer-events:none}
 .menu-hero-caption{z-index:2}
 .menu-category-tabs .btn{position:relative;z-index:6;pointer-events:auto;cursor:pointer}
+
+/* Purple Basil rooftop cinematic video hero */
+.rooftop-video-hero{position:relative;min-height:min(82vh,760px);margin:0 calc((100vw - min(100vw - 10%,1280px))/ -2);overflow:hidden;background:#241032;display:flex;align-items:center;isolation:isolate}
+.rooftop-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.rooftop-video-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,8,35,.78),rgba(31,13,47,.38) 58%,rgba(31,13,47,.12)),linear-gradient(0deg,rgba(20,8,31,.42),transparent 55%);z-index:-1}
+.rooftop-video-copy{width:min(1160px,90%);margin:0 auto;padding:100px 0;color:#fff}
+.rooftop-video-copy .eyebrow{color:#f0d59f;letter-spacing:2.5px}
+.rooftop-video-copy h1{font:600 clamp(42px,7vw,82px)/1.04 'Playfair Display',Georgia,serif;letter-spacing:-1.5px;margin:22px 0}
+.rooftop-video-copy h1 em{color:#f0d59f}
+.rooftop-video-copy p{max-width:530px;color:#f7edf9;font-size:16px;line-height:1.7}
+.rooftop-video-copy .text-link{color:#fff}
+.video-hint{display:block;margin-top:20px;color:#f3e6f7;font-size:11px}
+.photo-gallery-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-auto-rows:190px;gap:13px}
+.photo-gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:17px;display:block}
+.photo-gallery-grid img:first-child{grid-row:span 2}
+.photo-gallery-grid img:last-child{grid-column:2/4}
+@media(max-width:700px){.rooftop-video-hero{min-height:68vh;margin:0 -5.6%}.rooftop-video-copy{width:88%;padding:78px 0}.rooftop-video-copy h1{font-size:48px}.photo-gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:145px;gap:9px}.photo-gallery-grid img:first-child{grid-row:span 2}.photo-gallery-grid img:last-child{grid-column:auto}}
+.menu-layout:has(#place-order){align-items:start}
+#place-order{scroll-margin-top:24px;position:sticky;top:18px}
+.menu-layout:not(:has(#place-order)){grid-template-columns:1fr}
+@media(max-width:760px){#place-order{position:static}.menu-layout:has(#place-order){grid-template-columns:1fr}}
