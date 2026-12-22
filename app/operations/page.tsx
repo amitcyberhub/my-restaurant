@@ -118,7 +118,7 @@ export default function Operations() {
       ? "Manager Dashboard"
       : `${ROLE_LABELS[role] || "Staff"} Dashboard`;
 
-  const beep = () => {
+  const beep = (kind: "waiter" | "food" | "table" = "food") => {
     try {
       const Ctx =
         window.AudioContext ||
@@ -132,23 +132,25 @@ export default function Operations() {
       if (ctx.state === "suspended") void ctx.resume();
 
       const now = ctx.currentTime;
-
-      [880, 1175, 988].forEach((frequency, index) => {
-        const startAt = now + index * 0.34;
+      const patterns = {
+        waiter: [{ hz: 1046, at: 0, duration: 0.13 }, { hz: 1396, at: 0.18, duration: 0.13 }, { hz: 1760, at: 0.36, duration: 0.22 }],
+        food: [{ hz: 660, at: 0, duration: 0.16 }, { hz: 880, at: 0.22, duration: 0.16 }, { hz: 1175, at: 0.44, duration: 0.24 }],
+        table: [{ hz: 523, at: 0, duration: 0.24 }, { hz: 523, at: 0.32, duration: 0.24 }, { hz: 784, at: 0.68, duration: 0.30 }],
+      } as const;
+      patterns[kind].forEach(({ hz, at, duration }) => {
+        const startAt = now + at;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(frequency, startAt);
+        osc.type = kind === "waiter" ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(hz, startAt);
         gain.gain.setValueAtTime(0.0001, startAt);
-        gain.gain.exponentialRampToValueAtTime(0.24, startAt + 0.025);
-        gain.gain.setValueAtTime(0.24, startAt + 0.19);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.25);
-
+        gain.gain.exponentialRampToValueAtTime(0.34, startAt + 0.018);
+        gain.gain.setValueAtTime(0.34, startAt + duration * 0.72);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(startAt);
-        osc.stop(startAt + 0.27);
+        osc.stop(startAt + duration + 0.02);
       });
 
       if ("vibrate" in navigator) {
@@ -159,7 +161,7 @@ export default function Operations() {
     }
   };
 
-  const notifyOrder = (title: string, body: string, key: string) => {
+  const notifyOrder = (title: string, body: string, key: string, soundKind: "waiter" | "food" | "table" = "food") => {
     if (notifiedEvents.current.has(key)) return;
 
     notifiedEvents.current.add(key);
@@ -171,7 +173,7 @@ export default function Operations() {
 
     setAlertCount((count) => count + 1);
 
-    if (sound) beep();
+    if (sound) beep(soundKind);
 
     if (
       desktopAlerts &&
@@ -285,7 +287,8 @@ export default function Operations() {
             notifyOrder(
               `Order update · #${order.id.slice(0, 8)}`,
               `Table ${order.table_number} · ${statusLabel(order.status)} · ${order.payment_status}`,
-              key
+              key,
+              isNewOrder ? "food" : "table"
             );
           }
         }
@@ -401,7 +404,7 @@ export default function Operations() {
 
       channels.push(orderChannel);
 
-      if (["waiter", "owner", "manager"].includes(currentRole)) {
+      if (["waiter", "owner", "manager", "cashier", "kitchen"].includes(currentRole)) {
         const waiterChannel = supabase
           .channel(`mr-waiter-calls-${data.session.user.id}`)
           .on(
@@ -421,7 +424,8 @@ export default function Operations() {
               notifyOrder(
                 "New table service request",
                 message,
-                `waiter-call:${call.id || call.created_at || call.table_number}`
+                `waiter-call:${call.id || call.created_at || call.table_number}`,
+                "waiter"
               );
             }
           )
@@ -1248,7 +1252,7 @@ export default function Operations() {
   }
 
   return (
-    <main className="ops-shell">
+    <main className={`ops-shell ops-role-${role}`}>
       <aside className="ops-sidebar">
         <Link href="/operations" className="brand">
           <span className="brand-mark">MR</span>
@@ -1258,16 +1262,16 @@ export default function Operations() {
           </span>
         </Link>
 
-        <div className="side-label">WORKSPACE</div>
+        <div className="side-label">{owner ? "OWNER WORKSPACE" : manager ? "MANAGER WORKSPACE" : `${ROLE_LABELS[role] || "STAFF"} WORKSPACE`}</div>
 
         <a className="side-link active" href="#overview">
           <span className="side-icon"><LayoutDashboard size={19} /></span>
           <span className="side-link-text">Overview</span>
         </a>
 
-        <a className="side-link" href="#orders">
+        <a className="side-link" href={role === "kitchen" ? "/kitchen" : "#orders"}>
           <span className="side-icon"><ClipboardList size={19} /></span>
-          <span className="side-link-text">Live Orders</span>
+          <span className="side-link-text">{role === "cashier" ? "Cash Collection" : role === "kitchen" ? "Kitchen Queue" : role === "waiter" ? "Ready to Serve" : "Live Orders"}</span>
           <i>{orders.length}</i>
         </a>
 
@@ -1315,6 +1319,14 @@ export default function Operations() {
               <span className="side-icon"><Sparkles size={19} /></span>
               <span className="side-link-text">Growth Studio</span>
             </Link>
+            <Link className="side-link" href="/admin/website-content">
+              <span className="side-icon"><Globe size={19} /></span>
+              <span className="side-link-text">Homepage Content Studio</span>
+            </Link>
+            <Link className="side-link" href="/admin/photos">
+              <span className="side-icon"><UtensilsCrossed size={19} /></span>
+              <span className="side-link-text">Website Photo Gallery</span>
+            </Link>
           </>
         )}
 
@@ -1356,9 +1368,9 @@ export default function Operations() {
       <section className="ops-main">
         <header className="topbar">
           <div>
-            <div className="breadcrumb">WORKSPACE / OPERATIONS</div>
+            <div className="breadcrumb">{(ROLE_LABELS[role] || "TEAM").toUpperCase()} / WORKSPACE</div>
             <h1>{heading}</h1>
-            <p>Monitor orders, service activity and restaurant workflow.</p>
+            <p>{owner ? "Full restaurant control, team performance and business insights." : manager ? "Manage service operations, orders and daily restaurant performance." : role === "kitchen" ? "Prepare incoming tickets and keep every order moving." : role === "cashier" ? "Manage payment confirmation and counter collections." : role === "waiter" ? "Track ready orders and respond to guest service requests." : "Monitor your assigned restaurant workflow."}</p>
           </div>
           <div className="topbar-right">
   <ThemeToggle />
