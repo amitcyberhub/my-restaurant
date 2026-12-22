@@ -420,3 +420,72 @@ textarea:focus,
 [data-theme="dark"] .stat-label {
   color: var(--pg-muted);
 }
+
+
+/* =========================================
+   LIGHT LIQUID GLASS — GLOBAL RESTAURANT UI
+   One permanent light theme, champagne accents
+   ========================================= */
+:root {
+  color-scheme: light;
+  --pg-bg: #f5f4f0;
+  --pg-surface: rgba(255, 255, 255, .72);
+  --pg-surface-strong: rgba(255, 255, 255, .94);
+  --pg-text: #292923;
+  --pg-muted: #77766f;
+  --pg-border: rgba(173, 151, 103, .22);
+  --pg-primary: #b18a3d;
+  --pg-secondary: #c8b47c;
+  --pg-accent: #d4af37;
+  --pg-success: #39836a;
+  --pg-warning: #b88a36;
+  --pg-danger: #bd5d50;
+  --pg-shadow: 0 18px 48px rgba(57, 48, 29, .09);
+  --pg-radius: 22px;
+  --pg-blur: 22px;
+}
+html, body {
+  color-scheme: light !important;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(212,175,55,.12), transparent 34%),
+    radial-gradient(ellipse at 94% 12%, rgba(196,211,204,.28), transparent 30%),
+    #f5f4f0 !important;
+  color: #292923;
+  font-family: "Inter", "DM Sans", system-ui, sans-serif;
+}
+h1, h2, h3, h4, h5, h6,
+.page h1, .page h2, .page h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: -.025em;
+}
+.panel, .order-card, .food-card, .stat-card, .section-block,
+.activity-panel, .complaint-card, .revenue-card, .quick-links,
+.owner-insights, .login-wrap, .manager-section-heading {
+  background: rgba(255,255,255,.68) !important;
+  border: 1px solid rgba(255,255,255,.86) !important;
+  box-shadow: 0 18px 48px rgba(58,49,30,.09), inset 0 1px 0 rgba(255,255,255,.92) !important;
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border-radius: 22px;
+}
+.btn, .action-button, button.btn {
+  background: linear-gradient(135deg,#b18a3d,#d4af37) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 9px 22px rgba(177,138,61,.20) !important;
+}
+input, select, textarea {
+  background: rgba(255,255,255,.82) !important;
+  border: 1px solid rgba(173,151,103,.24) !important;
+  border-radius: 13px !important;
+  color: #292923 !important;
+}
+.eyebrow, .section-kicker { color: #a27c31 !important; }
+.page { max-width: 1440px; }
+[data-theme="dark"] body,
+[data-theme="dark"] { color-scheme: light !important; }
+@media (max-width: 760px) {
+  .page { padding-left: 15px; padding-right: 15px; }
+  .panel, .order-card, .food-card { border-radius: 18px; }
+}
