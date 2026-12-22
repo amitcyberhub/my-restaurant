@@ -32,6 +32,8 @@ export default function PhotoManagerPage() {
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   const [error,setError]=useState("");
+  const [edits,setEdits]=useState<Record<string,{title:string;category:string;alt_text:string}>>({});
+  const [replaceFiles,setReplaceFiles]=useState<Record<string,File>>({});
 
   const load=useCallback(async()=>{
     const {data,error}=await supabase.from("restaurant_gallery").select("*").order("display_order").order("created_at",{ascending:false});
@@ -78,6 +80,32 @@ export default function PhotoManagerPage() {
     finally{setBusy(false);}
   }
 
+  async function savePhoto(photo:Photo){
+    setBusy(true);setError("");setMessage("");
+    const draft=edits[photo.id]||{title:photo.title,category:photo.category,alt_text:photo.alt_text};
+    let newPath=photo.storage_path;
+    try{
+      const replacement=replaceFiles[photo.id];
+      if(replacement){
+        if(!["image/jpeg","image/png","image/webp"].includes(replacement.type))throw new Error("Choose a JPG, PNG or WEBP image.");
+        if(replacement.size>10*1024*1024)throw new Error("Image must be 10 MB or smaller.");
+        const compressed=await compressImage(replacement);
+        newPath=`gallery/${Date.now()}-${crypto.randomUUID()}.webp`;
+        const {error:uploadError}=await supabase.storage.from("restaurant-gallery").upload(newPath,compressed,{contentType:"image/webp",cacheControl:"31536000",upsert:false});
+        if(uploadError)throw uploadError;
+      }
+      const publicUrl=replacement?supabase.storage.from("restaurant-gallery").getPublicUrl(newPath).data.publicUrl:photo.public_url;
+      const {error:updateError}=await supabase.from("restaurant_gallery").update({title:draft.title.trim(),category:draft.category,alt_text:draft.alt_text.trim()||draft.title.trim()||"Restaurant photo",storage_path:newPath,public_url:publicUrl}).eq("id",photo.id);
+      if(updateError)throw updateError;
+      if(replacement&&photo.storage_path!==newPath)await supabase.storage.from("restaurant-gallery").remove([photo.storage_path]);
+      setReplaceFiles(old=>{const next={...old};delete next[photo.id];return next;});
+      setEdits(old=>{const next={...old};delete next[photo.id];return next;});
+      setMessage(replacement?"Photo replaced and details saved.":"Photo details saved.");
+      await load();
+    }catch(e){if(newPath!==photo.storage_path)await supabase.storage.from("restaurant-gallery").remove([newPath]);setError(e instanceof Error?e.message:"Could not save photo.");}
+    finally{setBusy(false);}
+  }
+
   async function toggle(photo:Photo){
     setError("");setMessage("");
     const {error}=await supabase.from("restaurant_gallery").update({is_published:!photo.is_published}).eq("id",photo.id);
@@ -110,11 +138,22 @@ export default function PhotoManagerPage() {
     </form>
     <section className="panel" style={{marginTop:20}}>
       <div className="page-head"><div><h2>Uploaded photos</h2><p className="muted">{photos.length} photos · Published photos appear on the homepage gallery.</p></div></div>
-      <div className="photo-manager-grid">{photos.map(p=><article className="panel" key={p.id} style={{padding:12}}>
-        <img src={p.public_url} alt={p.alt_text} loading="lazy" style={{width:"100%",height:180,objectFit:"cover",borderRadius:12}}/>
-        <b>{p.title||p.category}</b><small className="sub">{p.category}</small><small className="sub">{p.is_published?"Published":"Hidden"}</small>
-        <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}><button className="btn-outline" type="button" disabled={busy} onClick={()=>toggle(p)}>{p.is_published?"Hide":"Publish"}</button><button className="btn-outline" type="button" disabled={busy} onClick={()=>remove(p)}>Delete</button></div>
-      </article>)}</div>
+      <div className="photo-manager-grid">{photos.map(p=>{
+        const draft=edits[p.id]||{title:p.title,category:p.category,alt_text:p.alt_text};
+        return <article className="panel photo-edit-card" key={p.id} style={{padding:12}}>
+          <img src={p.public_url} alt={p.alt_text} loading="lazy" style={{width:"100%",height:180,objectFit:"cover",borderRadius:12}}/>
+          <label>Photo title</label><input value={draft.title} maxLength={100} onChange={e=>setEdits(old=>({...old,[p.id]:{...draft,title:e.target.value}}))}/>
+          <label>Category</label><select value={draft.category} onChange={e=>setEdits(old=>({...old,[p.id]:{...draft,category:e.target.value}}))}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select>
+          <label>Image description</label><input value={draft.alt_text} maxLength={180} onChange={e=>setEdits(old=>({...old,[p.id]:{...draft,alt_text:e.target.value}}))}/>
+          <label>Replace photo</label><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setReplaceFiles(old=>({...old,[p.id]:e.target.files?.[0] as File}))}/>
+          <small className="sub">{p.is_published?"Published on homepage":"Hidden from homepage"}</small>
+          <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}>
+            <button className="btn" type="button" disabled={busy} onClick={()=>savePhoto(p)}>Save / Replace</button>
+            <button className="btn-outline" type="button" disabled={busy} onClick={()=>toggle(p)}>{p.is_published?"Hide":"Publish"}</button>
+            <button className="btn-outline" type="button" disabled={busy} onClick={()=>remove(p)}>Delete</button>
+          </div>
+        </article>;
+      })}</div>
       {!photos.length&&<p className="muted">No photos uploaded yet.</p>}
     </section>
   </main>;
