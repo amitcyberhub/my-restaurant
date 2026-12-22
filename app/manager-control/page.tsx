@@ -428,8 +428,8 @@ export default function ManagerControl() {
 
       {msg && <p className="notice">{msg}</p>}
 
-      <div className="admin-grid">
-        <form className="panel" onSubmit={add}>
+      <nav className="manager-section-nav" aria-label="Restaurant management sections"><a href="#menu-management">Menu Management</a><a href="#table-qr-management">Table QR Creation</a><a href="#menu-catalogue">Dish & Photo Library</a><a href="#table-management">Table Management</a></nav><div className="admin-grid">
+        <form id="menu-management" className="panel manager-module" onSubmit={add}>
           <h2>Add Menu Dish</h2>
 
           <label>Dish Name</label>
@@ -559,8 +559,8 @@ export default function ManagerControl() {
           </button>
         </form>
 
-        <div className="panel">
-          <h2>Manage Tables & QR</h2>
+        <div id="table-qr-management" className="panel manager-module">
+          <span className="manager-section-kicker">TABLE QR WORKSPACE</span><h2>Table QR Creation</h2>
 
           <label>New Table Number</label>
           <input
@@ -678,10 +678,10 @@ export default function ManagerControl() {
         </div>
       )}
 
-      <div className="panel">
+      <section id="menu-catalogue" className="panel manager-module">
         <div className="manager-section-heading">
           <div>
-            <span className="manager-section-kicker">CATALOGUE</span>
+            <span className="manager-section-kicker">DISH & PHOTO LIBRARY</span>
             <h2>Menu Management</h2>
           </div>
           <span className="manager-count">{filteredItems.length} / {items.length} dishes</span>
@@ -839,12 +839,12 @@ export default function ManagerControl() {
             </button>
           </div>
         ))}
-      </div>
+      </section>
 
-      <div className="panel">
+      <section id="table-management" className="panel manager-module">
         <div className="manager-section-heading">
           <div>
-            <span className="manager-section-kicker">FLOOR MANAGEMENT</span>
+            <span className="manager-section-kicker">FLOOR & CAPACITY MANAGEMENT</span>
             <h2>Restaurant Tables</h2>
           </div>
           <span className="manager-count">{filteredTables.length} / {tables.length} tables</span>
@@ -979,7 +979,7 @@ export default function ManagerControl() {
             </div>
           );
         })}
-      </div>
+      </section>
     </main>
   );
 }
