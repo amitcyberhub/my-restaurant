@@ -489,3 +489,33 @@ input, select, textarea {
   .page { padding-left: 15px; padding-right: 15px; }
   .panel, .order-card, .food-card { border-radius: 18px; }
 }
+
+/* Customer QR menu — pearl liquid-glass editorial layout */
+.customer-menu { max-width: 1480px; padding-top: 24px; }
+.customer-menu .page-head { position: sticky; top: 8px; z-index: 30; padding: 13px 18px; border: 1px solid rgba(255,255,255,.9); border-radius: 20px; background: rgba(255,255,255,.78); backdrop-filter: blur(24px); box-shadow: 0 12px 32px rgba(50,45,30,.08); }
+.customer-menu .page-head .brand { font-family: "Playfair Display", Georgia, serif; }
+.customer-menu .status { background: rgba(212,175,55,.14); color: #8b6a24; border: 1px solid rgba(212,175,55,.28); padding: 9px 13px; }
+.customer-menu > .panel:first-of-type { background: linear-gradient(135deg,rgba(255,255,255,.94),rgba(247,243,230,.84)) !important; color: #292923 !important; border: 1px solid rgba(212,175,55,.24) !important; box-shadow: 0 24px 60px rgba(70,55,25,.10) !important; }
+.customer-menu > .panel:first-of-type h1,
+.customer-menu > .panel:first-of-type p { color: #292923 !important; }
+.customer-menu .tabs { position: sticky; top: 82px; z-index: 25; display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 10px; gap: 9px; border: 1px solid rgba(255,255,255,.9); border-radius: 18px; background: rgba(255,255,255,.82); backdrop-filter: blur(22px); box-shadow: 0 10px 30px rgba(50,45,30,.07); }
+.customer-menu .tabs button { flex: 0 0 auto; border-radius: 999px !important; padding: 11px 18px; background: rgba(246,243,235,.9) !important; color: #6d6147 !important; }
+.customer-menu .tabs button.active { background: linear-gradient(135deg,#a98337,#d4af37) !important; color: #fff !important; }
+.customer-menu-search { display: flex; align-items: center; gap: 12px; margin: 18px 0 8px; padding: 6px 18px; border: 1px solid rgba(255,255,255,.95); border-radius: 18px; background: rgba(255,255,255,.78); box-shadow: 0 12px 34px rgba(50,45,30,.07); }
+.customer-menu-search span { font-size: 28px; color: #a98337; }
+.customer-menu-search input { margin: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; min-height: 48px; }
+.customer-menu-result-count { color: #81765e; font-size: 12px; font-weight: 700; margin: 10px 2px; }
+.customer-menu .menu-layout { grid-template-columns: minmax(0,1fr) 360px; gap: 22px; align-items: start; }
+.customer-menu .menu-items { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.customer-menu .food-card { padding: 13px; border-radius: 22px; background: rgba(255,255,255,.74) !important; border: 1px solid rgba(255,255,255,.95) !important; box-shadow: 0 15px 38px rgba(54,48,33,.08) !important; }
+.customer-menu .food-photo { height: 210px; border-radius: 15px; object-fit: cover; }
+.customer-menu .food-card h3 { font-size: 21px; color: #302d25; }
+.customer-menu .food-card p { color: #777268; line-height: 1.55; min-height: 38px; }
+.customer-menu .food-card .price { color: #99742d; font-size: 19px; }
+.customer-menu .cart { background: rgba(255,255,255,.82) !important; }
+.manager-section-nav { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 22px; position:sticky; top:8px; z-index:20; padding:12px; border:1px solid rgba(255,255,255,.9); border-radius:18px; background:rgba(255,255,255,.84); backdrop-filter:blur(22px); box-shadow:0 12px 30px rgba(50,45,30,.07); }
+.manager-section-nav a { display:inline-flex; align-items:center; padding:10px 15px; border-radius:999px; color:#78602e; background:rgba(212,175,55,.12); font-size:12px; font-weight:800; }
+.manager-module { scroll-margin-top:100px; }
+.manager-module h2 { margin-top:6px; }
+@media(max-width:900px) { .customer-menu .menu-layout { grid-template-columns:1fr; } .customer-menu .cart { position:static; } }
+@media(max-width:620px) { .customer-menu { padding-left:12px; padding-right:12px; } .customer-menu .page-head { top:4px; } .customer-menu .tabs { top:74px; } .customer-menu .menu-items { grid-template-columns:1fr; } .customer-menu .food-photo { height:225px; } .manager-section-nav { position:static; } }
