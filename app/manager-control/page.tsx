@@ -428,7 +428,7 @@ export default function ManagerControl() {
 
       {msg && <p className="notice">{msg}</p>}
 
-      <nav className="manager-section-nav" aria-label="Restaurant management sections"><a href="/admin/photos">Website Photo Gallery ↗</a><a href="#menu-management">Menu Management</a><a href="#table-qr-management">Table QR Creation</a><a href="#menu-catalogue">Dish & Photo Library</a><a href="#table-management">Table Management</a></nav><div className="admin-grid">
+      <nav className="manager-section-nav" aria-label="Restaurant management sections"><a href="/admin/website-content">Homepage Content Studio ↗</a><a href="/admin/photos">Website Photo Gallery ↗</a><a href="#menu-management">Menu Management</a><a href="#table-qr-management">Table QR Creation</a><a href="#menu-catalogue">Dish & Photo Library</a><a href="#table-management">Table Management</a></nav><div className="admin-grid">
         <form id="menu-management" className="panel manager-module" onSubmit={add}>
           <h2>Add Menu Dish</h2>
 
