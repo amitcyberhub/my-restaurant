@@ -1319,6 +1319,14 @@ export default function Operations() {
               <span className="side-icon"><Sparkles size={19} /></span>
               <span className="side-link-text">Growth Studio</span>
             </Link>
+            <Link className="side-link" href="/admin/website-content">
+              <span className="side-icon"><Globe size={19} /></span>
+              <span className="side-link-text">Homepage Content Studio</span>
+            </Link>
+            <Link className="side-link" href="/admin/photos">
+              <span className="side-icon"><UtensilsCrossed size={19} /></span>
+              <span className="side-link-text">Website Photo Gallery</span>
+            </Link>
           </>
         )}
 
