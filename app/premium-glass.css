@@ -1,0 +1,422 @@
+
+/* =========================================
+   MY RESTAURANT — PREMIUM GLASS DESIGN
+   Shared visual foundation
+   ========================================= */
+
+:root {
+  --pg-bg: #f3f6ff;
+  --pg-surface: rgba(255, 255, 255, 0.76);
+  --pg-surface-strong: rgba(255, 255, 255, 0.94);
+  --pg-text: #17213b;
+  --pg-muted: #78839b;
+  --pg-border: rgba(125, 145, 190, 0.20);
+  --pg-primary: #6257e8;
+  --pg-secondary: #18a8d8;
+  --pg-accent: #9b67ef;
+  --pg-success: #159b72;
+  --pg-warning: #e69a31;
+  --pg-danger: #e65369;
+  --pg-shadow: 0 18px 50px rgba(42, 59, 105, 0.10);
+  --pg-radius: 20px;
+  --pg-blur: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 8% 5%, rgba(113, 105, 255, .12), transparent 32%),
+    radial-gradient(ellipse at 92% 10%, rgba(24, 168, 216, .10), transparent 30%),
+    var(--pg-bg);
+  color: var(--pg-text);
+  font-family: "DM Sans", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--pg-text);
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+h1 {
+  letter-spacing: -0.05em;
+}
+
+p {
+  line-height: 1.65;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  transition: transform .22s ease, box-shadow .22s ease,
+    background .22s ease, border-color .22s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0) scale(.98);
+}
+
+/* Shared glass surfaces */
+
+.panel,
+.order-card,
+.food-card,
+.stat-card,
+.section-block,
+.activity-panel,
+.complaint-card,
+.revenue-card,
+.quick-links,
+.owner-insights,
+.login-wrap,
+.manager-section-heading {
+  border: 1px solid var(--pg-border);
+  border-radius: var(--pg-radius);
+  background: var(--pg-surface);
+  box-shadow: var(--pg-shadow);
+  backdrop-filter: blur(var(--pg-blur));
+  -webkit-backdrop-filter: blur(var(--pg-blur));
+}
+
+/* Headings and labels */
+
+.eyebrow,
+.section-kicker,
+.side-label,
+.breadcrumb,
+.stat-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--pg-primary);
+}
+
+.section-heading,
+.order-heading,
+.manager-section-heading {
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.muted,
+.muted-text,
+.manager-subtitle,
+.stat-label {
+  color: var(--pg-muted);
+}
+
+/* Buttons */
+
+.btn,
+.action-button,
+.tool-button,
+button.btn {
+  border: 1px solid transparent;
+  border-radius: 13px;
+  font-weight: 750;
+  letter-spacing: -.01em;
+  box-shadow: 0 7px 18px rgba(77, 82, 170, .13);
+}
+
+.btn-primary,
+.btn:not(.btn-outline),
+.action-button {
+  background: linear-gradient(135deg, #6257e8, #8c64ed);
+  color: #fff;
+}
+
+.btn-outline,
+.tool-button {
+  background: var(--pg-surface-strong);
+  color: var(--pg-text);
+  border: 1px solid var(--pg-border);
+}
+
+.btn:hover,
+.action-button:hover,
+.tool-button:hover {
+  box-shadow: 0 12px 26px rgba(77, 82, 170, .20);
+}
+
+/* Form controls */
+
+input,
+select,
+textarea,
+.search-input,
+.manager-search,
+.filter-select {
+  border: 1px solid var(--pg-border);
+  border-radius: 13px;
+  background: var(--pg-surface-strong);
+  color: var(--pg-text);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.search-input:focus,
+.manager-search:focus,
+.filter-select:focus {
+  border-color: var(--pg-primary);
+  box-shadow: 0 0 0 4px rgba(98, 87, 232, .12);
+}
+
+/* Dashboard cards */
+
+.stat-card,
+.order-card,
+.food-card,
+.complaint-card {
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+
+.stat-card:hover,
+.order-card:hover,
+.food-card:hover,
+.complaint-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(42, 59, 105, .15);
+}
+
+.stat-icon,
+.revenue-card .stat-icon {
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(98, 87, 232, .14);
+}
+
+.order-id,
+.order-number {
+  font-weight: 850;
+  letter-spacing: -.035em;
+}
+
+.order-total,
+.order-total-row {
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status labels */
+
+.status,
+.status-pill,
+.role-chip,
+.live-pill {
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .035em;
+}
+
+.paid-text {
+  color: var(--pg-success);
+}
+
+.pending-text {
+  color: var(--pg-warning);
+}
+
+/* Navigation and dashboard surfaces */
+
+.topbar,
+.ops-sidebar,
+.sidebar-bottom,
+.profile-mini {
+  backdrop-filter: blur(var(--pg-blur));
+  -webkit-backdrop-filter: blur(var(--pg-blur));
+}
+
+.side-link {
+  border-radius: 12px;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.side-link:hover {
+  transform: translateX(3px);
+}
+
+.tabs,
+.period-switch {
+  border-radius: 14px;
+}
+
+.avatar,
+.brand-mark {
+  box-shadow: 0 8px 20px rgba(98, 87, 232, .20);
+}
+
+/* Cards and visual details */
+
+.order-card-top,
+.order-meta,
+.order-actions,
+.item-row,
+.activity-row,
+.trending-row {
+  gap: 12px;
+}
+
+.alert-count {
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.empty-state,
+.manager-empty,
+.insight-empty {
+  border: 1px dashed var(--pg-border);
+  border-radius: 18px;
+  background: var(--pg-surface);
+}
+
+.bar-track {
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.revenue-bar {
+  border-radius: 999px;
+}
+
+/* Scrollbars */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(98, 87, 232, .35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(98, 87, 232, .30);
+  border-radius: 999px;
+}
+
+/* Responsive polish */
+
+@media (max-width: 768px) {
+  :root {
+    --pg-radius: 16px;
+    --pg-blur: 12px;
+  }
+
+  .panel,
+  .order-card,
+  .food-card,
+  .stat-card {
+    border-radius: 16px;
+  }
+
+  h1 {
+    letter-spacing: -.04em;
+  }
+
+  button {
+    min-height: 40px;
+  }
+}
+
+/* =========================================
+   DARK THEME
+   Activates when an ancestor has data-theme="dark"
+   ========================================= */
+
+[data-theme="dark"] {
+  --pg-bg: #080d1b;
+  --pg-surface: rgba(20, 29, 52, .78);
+  --pg-surface-strong: rgba(22, 32, 57, .96);
+  --pg-text: #edf2ff;
+  --pg-muted: #a0acc7;
+  --pg-border: rgba(151, 170, 220, .16);
+  --pg-primary: #9588ff;
+  --pg-secondary: #39c7ed;
+  --pg-accent: #bd91ff;
+  --pg-success: #46d5a4;
+  --pg-warning: #ffc36b;
+  --pg-danger: #ff7188;
+  --pg-shadow: 0 18px 55px rgba(0, 0, 0, .28);
+}
+
+[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 8% 5%, rgba(105, 85, 255, .16), transparent 32%),
+    radial-gradient(ellipse at 92% 10%, rgba(24, 168, 216, .12), transparent 30%),
+    var(--pg-bg);
+  color: var(--pg-text);
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: var(--pg-text);
+}
+
+[data-theme="dark"] .panel,
+[data-theme="dark"] .order-card,
+[data-theme="dark"] .food-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .section-block,
+[data-theme="dark"] .activity-panel,
+[data-theme="dark"] .complaint-card,
+[data-theme="dark"] .revenue-card,
+[data-theme="dark"] .quick-links,
+[data-theme="dark"] .owner-insights,
+[data-theme="dark"] .login-wrap {
+  background: var(--pg-surface);
+  border-color: var(--pg-border);
+  box-shadow: var(--pg-shadow);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .manager-search,
+[data-theme="dark"] .filter-select {
+  background: var(--pg-surface-strong);
+  color: var(--pg-text);
+  border-color: var(--pg-border);
+}
+
+[data-theme="dark"] .btn-outline,
+[data-theme="dark"] .tool-button {
+  background: var(--pg-surface-strong);
+  color: var(--pg-text);
+  border-color: var(--pg-border);
+}
+
+[data-theme="dark"] .muted,
+[data-theme="dark"] .muted-text,
+[data-theme="dark"] .manager-subtitle,
+[data-theme="dark"] .stat-label {
+  color: var(--pg-muted);
+}
