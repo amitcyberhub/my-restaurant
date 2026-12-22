@@ -792,3 +792,38 @@ a:focus-visible,button:focus-visible { outline:3px solid rgba(91,117,237,.45); o
   .site .nav-cta { white-space:nowrap; }
   .ops-shell .ops-sidebar { border-radius:0 0 22px 22px; }
 }
+
+
+/* High-specificity dashboard shell polish over legacy page-local styles */
+.ops-shell.ops-role-owner .ops-sidebar,
+.ops-shell.ops-role-manager .ops-sidebar,
+.ops-shell.ops-role-cashier .ops-sidebar,
+.ops-shell.ops-role-kitchen .ops-sidebar,
+.ops-shell.ops-role-waiter .ops-sidebar {
+  background:rgba(255,255,255,.70)!important;
+  border-right:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:12px 0 42px rgba(67,69,143,.11)!important;
+  backdrop-filter:blur(26px) saturate(150%)!important;
+}
+.ops-shell .ops-sidebar .brand b { color:#25284c; }
+.ops-shell .ops-sidebar .brand small,
+.ops-shell .ops-sidebar .side-label { color:#8587aa; }
+.ops-shell .ops-sidebar .side-link {
+  color:#555b83;
+  border:1px solid transparent;
+}
+.ops-shell .ops-sidebar .side-link:hover {
+  background:linear-gradient(100deg,rgba(102,91,230,.11),rgba(23,175,199,.11));
+  color:#5147bd;
+}
+.ops-shell .ops-sidebar .side-link.active {
+  color:#fff;
+  background:linear-gradient(115deg,var(--role-a,#6256e8),var(--role-b,#d56eae));
+}
+.ops-shell .ops-main .topbar {
+  background:rgba(255,255,255,.60);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:22px;
+  box-shadow:0 9px 28px rgba(74,77,143,.08);
+  backdrop-filter:blur(20px);
+}
