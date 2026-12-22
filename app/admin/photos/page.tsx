@@ -5,7 +5,7 @@ import Link from "next/link";
 import { supabase } from "../../../lib/supabase";
 
 type Photo = { id:string; storage_path:string; public_url:string; category:string; title:string; alt_text:string; is_published:boolean; display_order:number; created_at:string };
-const CATEGORIES = ["Rooftop Moments","Warm Service","Family & Love","Food & Dishes","Offers & Events","Homepage Hero"];
+const CATEGORIES = ["Rooftop Moments","Warm Service","Family & Love","Food & Dishes","Offers & Events","Homepage Hero","Our Story","Our History","Our Moments","Our Visit"];
 
 async function compressImage(file: File): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
@@ -124,7 +124,7 @@ export default function PhotoManagerPage() {
 
   if(!role&&!error)return <main className="page"><div className="panel">Checking staff access…</div></main>;
   return <main className="page">
-    <div className="page-head"><div><span className="eyebrow">PURPLE BASIL · WEBSITE CONTENT</span><h1>Photo Manager</h1><p className="muted">Owner / Manager · Upload real restaurant photos and publish them on the homepage.</p></div><Link className="btn" href="/operations">← Dashboard</Link></div>
+    <div className="page-head"><div><span className="eyebrow">PURPLE BASIL · WEBSITE CONTENT</span><h1>Photo Manager</h1><p className="muted">Owner / Manager · Upload, replace and publish photos for Our Story, Our History, Our Moments and Our Visit.</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><Link className="btn-outline" href="/admin/website-content">Edit Homepage Story ↗</Link><Link className="btn" href="/operations">← Dashboard</Link></div></div>
     {error&&<p className="notice" role="alert">{error}</p>}{message&&<p className="notice">{message}</p>}
     <form className="panel form-grid" onSubmit={upload}>
       <h2>Upload a restaurant photo</h2>
