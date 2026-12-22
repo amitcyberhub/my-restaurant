@@ -1252,7 +1252,7 @@ export default function Operations() {
   }
 
   return (
-    <main className="ops-shell">
+    <main className={`ops-shell ops-role-${role}`}>
       <aside className="ops-sidebar">
         <Link href="/operations" className="brand">
           <span className="brand-mark">MR</span>
@@ -1262,7 +1262,7 @@ export default function Operations() {
           </span>
         </Link>
 
-        <div className="side-label">WORKSPACE</div>
+        <div className="side-label">{owner ? "OWNER WORKSPACE" : manager ? "MANAGER WORKSPACE" : `${ROLE_LABELS[role] || "STAFF"} WORKSPACE`}</div>
 
         <a className="side-link active" href="#overview">
           <span className="side-icon"><LayoutDashboard size={19} /></span>
@@ -1360,9 +1360,9 @@ export default function Operations() {
       <section className="ops-main">
         <header className="topbar">
           <div>
-            <div className="breadcrumb">WORKSPACE / OPERATIONS</div>
+            <div className="breadcrumb">{(ROLE_LABELS[role] || "TEAM").toUpperCase()} / WORKSPACE</div>
             <h1>{heading}</h1>
-            <p>Monitor orders, service activity and restaurant workflow.</p>
+            <p>{owner ? "Full restaurant control, team performance and business insights." : manager ? "Manage service operations, orders and daily restaurant performance." : role === "kitchen" ? "Prepare incoming tickets and keep every order moving." : role === "cashier" ? "Manage payment confirmation and counter collections." : role === "waiter" ? "Track ready orders and respond to guest service requests." : "Monitor your assigned restaurant workflow."}</p>
           </div>
           <div className="topbar-right">
   <ThemeToggle />
