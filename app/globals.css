@@ -176,3 +176,345 @@ footer{border-color:var(--line);color:var(--muted)}
 .booking-result.failure{background:#fff0ed;color:#9d3b2c}
 :focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* QR MENU UPGRADE — offers and sticky checkout */
+.menu-offers{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin:20px 0 28px;
+}
+.menu-offer-card{
+  position:relative;
+  overflow:hidden;
+  padding:20px;
+  border:1px solid #e8d8bd;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff9ed,#fff 65%,#f8ead7);
+  box-shadow:0 12px 28px rgba(70,45,20,.09);
+}
+.menu-offer-card:before{
+  content:"";
+  position:absolute;
+  width:110px;height:110px;
+  right:-35px;top:-40px;
+  border-radius:50%;
+  background:rgba(201,169,110,.15);
+}
+.menu-offer-card .offer-kicker{
+  color:#a17b3e;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.menu-offer-card h3{
+  position:relative;
+  margin:10px 0 7px;
+  font-size:19px;
+  color:#29231b;
+}
+.menu-offer-card p{
+  position:relative;
+  color:#766b5c;
+  font-size:12px;
+  line-height:1.6;
+}
+.menu-offer-code{
+  display:inline-block;
+  margin-top:8px;
+  padding:8px 12px;
+  border:1px dashed #b28b4b;
+  border-radius:8px;
+  background:#fff;
+  color:#765728;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.menu-offer-minimum{
+  display:block;
+  margin-top:9px;
+  color:#8b7b67;
+  font-size:10px;
+}
+.menu-checkout-sticky{
+  position:fixed;
+  z-index:1000;
+  left:50%;
+  bottom:calc(14px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:min(680px,calc(100% - 28px));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:12px 14px 12px 19px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;
+  background:rgba(25,24,22,.96);
+  color:#fff;
+  box-shadow:0 18px 50px rgba(0,0,0,.28);
+  backdrop-filter:blur(16px);
+}
+.menu-checkout-sticky small{
+  display:block;
+  color:#d7c8a9;
+  font-size:10px;
+  margin-bottom:3px;
+}
+.menu-checkout-sticky strong{font-size:17px}
+.menu-checkout-sticky button{
+  border:0;
+  border-radius:12px;
+  padding:14px 19px;
+  background:linear-gradient(110deg,#e6c58c,#c49a58);
+  color:#211b12;
+  font-size:11px;
+  font-weight:900;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.menu-checkout-sticky button:hover{filter:brightness(1.08)}
+@media(max-width:600px){
+  .menu-offers{grid-template-columns:1fr;gap:11px}
+  .menu-offer-card{padding:17px}
+  .menu-checkout-sticky{bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+
+/* PREMIUM QR MENU — LUXURY COLOURFUL STOREFRONT */
+.page{
+  max-width:1280px;
+  padding:30px 24px 115px;
+}
+.page-head{
+  padding:12px 18px;
+  background:rgba(255,255,255,.9);
+  border:1px solid #f0dfd2;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(80,45,25,.07);
+}
+.page-head .brand{gap:13px}
+.page-head .status{padding:9px 15px;background:#fff0df;color:#bd4e32}
+
+.page .panel{
+  border-radius:22px;
+  border:1px solid #f0dfd2;
+  box-shadow:0 12px 35px rgba(74,43,26,.065);
+  padding:25px;
+}
+.page .menu-intro{
+  background:linear-gradient(120deg,#fff1e7,#fff9ed 55%,#f5edff);
+  border:1px solid #f3d9c9;
+  padding:28px;
+}
+.menu-title-gradient{
+  background:linear-gradient(100deg,#f06b3d,#e14e70,#8055ad);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.discovery-section{margin:38px 0 48px}
+.discovery-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+.discovery-kicker{
+  color:#d75c40;
+  font-size:10px;
+  font-weight:1000;
+  letter-spacing:2px;
+}
+.discovery-heading h2{
+  font:900 clamp(30px,4vw,43px) 'Playfair Display',serif;
+  margin:9px 0 5px;
+  color:#30241f;
+}
+.discovery-heading h2 em{
+  font-style:italic;
+  background:linear-gradient(90deg,#f06b3d,#df4f78,#8055ad);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.discovery-heading p{font-size:13px;color:#877267;margin:0}
+.discovery-icon{
+  width:53px;height:53px;
+  display:grid;place-items:center;
+  border-radius:17px;
+  background:linear-gradient(135deg,#fff0dc,#f7e5ff);
+  color:#d65b45;font-size:25px;
+}
+.discovery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;
+}
+.discovery-card{
+  min-width:0;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #f0ded4;
+  border-radius:20px;
+  box-shadow:0 10px 28px rgba(68,39,25,.07);
+  transition:transform .25s,box-shadow .25s;
+}
+.discovery-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 38px rgba(68,39,25,.13);
+}
+.discovery-photo-wrap{
+  height:175px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffe1c7,#f2ddff);
+}
+.discovery-photo-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s;
+}
+.discovery-card:hover .discovery-photo-wrap img{transform:scale(1.07)}
+.discovery-placeholder{
+  height:100%;display:grid;place-items:center;font-size:52px;
+}
+.discovery-tag{
+  position:absolute;top:12px;left:12px;
+  padding:7px 10px;border-radius:30px;
+  background:linear-gradient(100deg,#f06b3d,#e34f6e);
+  color:#fff;font-size:9px;font-weight:1000;
+  letter-spacing:.8px;
+  box-shadow:0 5px 15px #a43d3530;
+}
+.discovery-tag.new-tag{background:linear-gradient(100deg,#8055ad,#b04d9a)}
+.discovery-info{padding:15px}
+.discovery-info>small{
+  color:#b66a4e;font-size:9px;
+  font-weight:900;letter-spacing:1px;
+}
+.discovery-info h3{
+  margin:8px 0 5px;
+  font:800 17px 'Playfair Display',serif;
+  color:#34251f;
+}
+.discovery-info p{
+  min-height:35px;margin:0;
+  color:#8b7970;font-size:11px;line-height:1.55;
+}
+.discovery-bottom{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:8px;
+  margin-top:14px;
+}
+.discovery-bottom strong{font-size:17px;color:#d8583c}
+.discovery-bottom button{
+  padding:9px 13px;border:0;border-radius:30px;
+  background:linear-gradient(110deg,#f06b3d,#dc4d72);
+  color:white;font-size:10px;font-weight:900;
+  cursor:pointer;
+}
+.new-arrivals .discovery-card{background:linear-gradient(145deg,#fff,#fff9fc)}
+.page .tabs{
+  gap:10px;margin:20px 0;
+}
+.page .tabs button{
+  padding:12px 19px;
+  border:1px solid #f0d7c9;
+  border-radius:30px;
+  background:#fff;color:#79594a;
+  box-shadow:0 5px 14px #71452a0c;
+}
+.page .tabs button.active{
+  background:linear-gradient(110deg,#ed6a3c,#dc4e72,#8756a7);
+  color:white;border-color:transparent;
+}
+.page .menu-sort{
+  border-radius:15px;
+  border-color:#f0ded4;
+  box-shadow:0 7px 20px #75442a0b;
+}
+.page .menu-items{gap:19px}
+.page .food-card{
+  border-radius:19px;
+  padding:14px;
+  box-shadow:0 10px 28px rgba(74,43,26,.065);
+  transition:transform .25s,box-shadow .25s;
+}
+.page .food-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 18px 35px rgba(74,43,26,.12);
+}
+.page .food-photo{height:205px;border-radius:13px}
+.page .food-card h3{font-size:21px;color:#34251f}
+.page .food-card .price{color:#d8583c;font-size:19px}
+.page .food-card button,.page .cart .btn{
+  border-radius:30px;
+  background:linear-gradient(110deg,#f06b3d,#df4f70,#8956a7);
+}
+.page .cart{
+  top:16px;
+  border-radius:22px;
+  background:linear-gradient(155deg,#fff,#fff9f4);
+  border:1px solid #efd8c9;
+  box-shadow:0 18px 45px rgba(70,40,25,.1);
+}
+.page .cart h2{
+  font:900 26px 'Playfair Display',serif;
+  margin:0 0 20px;
+}
+.page .cart .cart-row{
+  padding:12px 2px;
+  font-size:13px;
+}
+.page .cart input,.page .cart select,.page .cart textarea{
+  border:1px solid #ecd9ce;
+  border-radius:11px;
+  background:#fffdfa;
+  padding:13px;
+}
+.page .cart .btn{
+  padding:15px;
+  font-size:13px;
+  box-shadow:0 9px 22px #e15d4530;
+}
+.page .customer-reviews{
+  background:linear-gradient(130deg,#fff7ed,#fff 55%,#f6efff);
+}
+.page .review-average{color:#c78a27;font-size:17px;font-weight:900}
+.menu-offer-card{
+  border-radius:21px;
+  box-shadow:0 14px 32px rgba(70,45,20,.1);
+  transition:transform .25s;
+}
+.menu-offer-card:hover{transform:translateY(-5px)}
+.menu-checkout-sticky{
+  border:1px solid #d7b77f;
+  background:rgba(25,24,22,.97);
+  border-radius:20px;
+  box-shadow:0 18px 55px rgba(0,0,0,.3);
+}
+.menu-checkout-sticky button{
+  border-radius:30px;
+  background:linear-gradient(110deg,#f6d48e,#c49a58);
+  padding:15px 21px;
+}
+@media(max-width:1000px){
+  .discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .page{padding:18px 13px 110px}
+  .page-head{padding:11px;border-radius:15px}
+  .page .panel{padding:18px}
+  .discovery-section{margin:28px 0 35px}
+  .discovery-heading h2{font-size:31px}
+  .discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .discovery-photo-wrap{height:135px}
+  .discovery-info{padding:11px}
+  .discovery-info h3{font-size:15px}
+  .discovery-info p{font-size:10px;min-height:30px}
+  .discovery-bottom strong{font-size:15px}
+  .discovery-bottom button{padding:8px 10px;font-size:9px}
+  .page .food-photo{height:190px}
+  .menu-checkout-sticky{width:calc(100% - 18px);padding:10px}
+  .menu-checkout-sticky button{padding:13px 12px;font-size:10px}
+}
