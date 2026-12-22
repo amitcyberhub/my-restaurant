@@ -519,3 +519,196 @@ input, select, textarea {
 .manager-module h2 { margin-top:6px; }
 @media(max-width:900px) { .customer-menu .menu-layout { grid-template-columns:1fr; } .customer-menu .cart { position:static; } }
 @media(max-width:620px) { .customer-menu { padding-left:12px; padding-right:12px; } .customer-menu .page-head { top:4px; } .customer-menu .tabs { top:74px; } .customer-menu .menu-items { grid-template-columns:1fr; } .customer-menu .food-photo { height:225px; } .manager-section-nav { position:static; } }
+
+
+/* =========================================
+   COLOURFUL LIQUID GLASS BRAND SYSTEM
+   ========================================= */
+:root {
+  --pg-primary: #6655e8;
+  --pg-secondary: #12a9c7;
+  --pg-accent: #f16b9b;
+  --pg-bg: #f5f4ff;
+  --pg-surface: rgba(255,255,255,.68);
+  --pg-surface-strong: rgba(255,255,255,.92);
+  --pg-border: rgba(112,105,190,.19);
+  --pg-shadow: 0 18px 48px rgba(66,62,140,.11);
+}
+body {
+  background:
+    radial-gradient(ellipse at 4% 3%, rgba(255,176,205,.26), transparent 29%),
+    radial-gradient(ellipse at 95% 4%, rgba(91,190,239,.22), transparent 30%),
+    radial-gradient(ellipse at 55% 95%, rgba(190,158,255,.17), transparent 35%),
+    #f7f7ff;
+}
+.panel,.order-card,.food-card,.stat-card,.section-block,.activity-panel,
+.complaint-card,.revenue-card,.quick-links,.owner-insights,.login-wrap,
+.manager-section-heading,.cart,.customer-menu-search,.menu-offer-card,
+.home-review-card,.coupon-card {
+  background: linear-gradient(145deg,rgba(255,255,255,.82),rgba(248,249,255,.61));
+  border: 1px solid rgba(255,255,255,.92);
+  box-shadow: 0 12px 36px rgba(72,78,150,.10), inset 0 1px 0 rgba(255,255,255,.92);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+.btn,.button,.nav-cta,.action-button,button.btn {
+  background: linear-gradient(120deg,#6256e8 0%,#8c5fe9 48%,#e66aa7 100%);
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 14px;
+  color: #fff;
+  box-shadow: 0 9px 22px rgba(103,83,218,.22), inset 0 1px 0 rgba(255,255,255,.24);
+}
+.btn:hover,.button:hover,.nav-cta:hover,.action-button:hover {
+  filter: saturate(1.12) brightness(1.04);
+  box-shadow: 0 13px 28px rgba(103,83,218,.27);
+}
+.btn-outline,.tool-button {
+  border-radius: 13px;
+  background: rgba(255,255,255,.76);
+  border: 1px solid rgba(112,105,190,.22);
+}
+input,select,textarea {
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(112,105,190,.20);
+  border-radius: 13px;
+}
+input:focus,select:focus,textarea:focus {
+  border-color: #7664ed;
+  box-shadow: 0 0 0 4px rgba(118,100,237,.13);
+}
+.brand-mark {
+  background: linear-gradient(135deg,#5d64e9,#9a5de7 55%,#ed75a8);
+  border: 1px solid rgba(255,255,255,.65);
+  box-shadow: 0 10px 25px rgba(101,91,213,.25);
+}
+.brand-accent { color:#795fe4; }
+.eyebrow,.section-kicker { color:#715de0; }
+.status,.role-chip,.live-pill {
+  background: linear-gradient(110deg,rgba(103,91,229,.12),rgba(22,173,196,.12));
+  color:#554bc2;
+  border:1px solid rgba(105,92,224,.14);
+}
+.tabs button,.menu-category-shortcuts a {
+  border:1px solid rgba(111,104,190,.16);
+  border-radius:999px;
+  background:rgba(255,255,255,.72);
+  color:#565b91;
+  box-shadow:0 5px 15px rgba(65,69,133,.06);
+}
+.tabs button.active,.tabs button.btn.active {
+  background:linear-gradient(115deg,#6256e8,#9b60e7);
+  color:white;
+}
+.food-card,.dish-card {
+  border-radius:22px;
+  overflow:hidden;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.food-card:hover,.dish-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 20px 42px rgba(69,73,145,.15);
+}
+.food-photo,.dish-img { border-radius:16px; }
+.customer-menu .food-card { padding:14px; }
+.customer-menu-search {
+  display:flex; align-items:center; gap:12px; padding:7px 16px;
+  border-radius:18px; margin:18px 0;
+}
+.customer-menu-search input { border:0; box-shadow:none; background:transparent; margin:0; }
+.ops-shell {
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(242,165,203,.17),transparent 32%),
+    radial-gradient(ellipse at 92% 8%,rgba(110,190,237,.18),transparent 30%),
+    #f6f6ff;
+}
+.ops-sidebar {
+  background:rgba(255,255,255,.67)!important;
+  border:1px solid rgba(255,255,255,.85)!important;
+  border-radius:0 26px 26px 0;
+  box-shadow:12px 0 42px rgba(67,69,143,.10)!important;
+  backdrop-filter:blur(26px) saturate(150%)!important;
+}
+.ops-sidebar .side-link {
+  border:1px solid transparent;
+  border-radius:15px;
+  min-height:48px;
+}
+.ops-sidebar .side-link:hover {
+  background:linear-gradient(100deg,rgba(102,91,230,.10),rgba(23,175,199,.10));
+  border-color:rgba(113,101,219,.13);
+}
+.ops-sidebar .side-link.active {
+  background:linear-gradient(115deg,#6256e8,#8d60e8 65%,#d56eae);
+  box-shadow:0 10px 24px rgba(99,82,215,.23);
+}
+.ops-main .topbar {
+  background:rgba(255,255,255,.54);
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:22px;
+  padding:20px 24px;
+  box-shadow:0 9px 28px rgba(74,77,143,.07);
+  backdrop-filter:blur(18px);
+}
+.ops-main .section-block { padding:22px; }
+.ops-role-owner { --role-a:#6858e9; --role-b:#d96cb4; }
+.ops-role-manager { --role-a:#ed7a55; --role-b:#e8b54c; }
+.ops-role-cashier { --role-a:#13a99a; --role-b:#5b9eea; }
+.ops-role-kitchen { --role-a:#e98a3c; --role-b:#e65c72; }
+.ops-role-waiter { --role-a:#398bdc; --role-b:#4fc5c1; }
+.ops-shell[class*="ops-role-"] .ops-sidebar .side-link.active {
+  background:linear-gradient(115deg,var(--role-a),var(--role-b));
+}
+.ops-shell[class*="ops-role-"] .ops-main .eyebrow,
+.ops-shell[class*="ops-role-"] .ops-main .breadcrumb { color:var(--role-a); }
+.login-screen {
+  min-height:100vh; max-width:none!important; margin:0!important; padding:clamp(18px,4vw,54px)!important;
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(340px,.85fr); gap:clamp(24px,6vw,90px);
+  align-items:center; overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 14%,rgba(255,143,190,.28),transparent 32%),
+    radial-gradient(circle at 86% 80%,rgba(72,175,220,.22),transparent 35%);
+}
+.login-visual {
+  min-height:620px; border-radius:34px; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between; padding:clamp(28px,5vw,64px);
+  color:#fff; background:
+    linear-gradient(145deg,rgba(31,25,77,.30),rgba(38,31,79,.76)),
+    url('/food-library/chicken-biryani.webp') center/cover;
+  box-shadow:0 24px 70px rgba(55,46,125,.22);
+}
+.login-visual h1 { color:white; font:700 clamp(42px,5.5vw,72px)/1.03 'Playfair Display',Georgia,serif; max-width:620px; }
+.login-visual p { color:rgba(255,255,255,.84); max-width:440px; }
+.login-visual .login-kicker { letter-spacing:.18em; font-size:11px; font-weight:900; }
+.login-brand { display:flex; align-items:center; gap:13px; font-weight:900; letter-spacing:.08em; }
+.login-brand-mark { width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.19);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(15px);font-size:21px; }
+.login-wrap { width:100%; max-width:480px; margin:0 auto; padding:clamp(26px,4vw,42px); border-radius:28px; }
+.login-wrap h1 { font-size:clamp(32px,4vw,44px); }
+.login-wrap .btn { min-height:52px; font-size:15px; }
+.login-wrap input { min-height:48px; }
+.manager-glass-page .manager-section-nav a {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  padding:10px 17px; margin:4px; border-radius:14px; color:#5d54bd;
+  background:rgba(255,255,255,.72); border:1px solid rgba(110,100,205,.17);
+  box-shadow:0 7px 18px rgba(78,75,151,.07); font-weight:800;
+}
+.manager-glass-page .manager-section-nav a:hover {
+  color:white; background:linear-gradient(115deg,#6256e8,#d56eae);
+}
+button,a,.side-link,.quick-links a { -webkit-tap-highlight-color:transparent; }
+a:focus-visible,button:focus-visible { outline:3px solid rgba(91,117,237,.45); outline-offset:3px; }
+@media(max-width:850px) {
+  .login-screen { grid-template-columns:1fr; gap:22px; }
+  .login-visual { min-height:300px; padding:26px; }
+  .login-visual h1 { font-size:clamp(38px,9vw,58px); }
+  .login-wrap { max-width:620px; }
+  .ops-sidebar { border-radius:0 0 22px 22px; }
+}
+@media(max-width:520px) {
+  .login-screen { padding:14px!important; }
+  .login-visual { min-height:250px; border-radius:24px; }
+  .login-visual p { font-size:13px; }
+  .ops-main .topbar { padding:16px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
