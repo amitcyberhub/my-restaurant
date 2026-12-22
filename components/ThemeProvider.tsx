@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
-type Theme = "light" | "dark";
+type Theme = "light";
 
 type ThemeContextType = {
   theme: Theme;
@@ -24,24 +24,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("restaurant-theme");
-    const initialTheme: Theme =
-      savedTheme === "dark" ? "dark" : "light";
-
+    const initialTheme: Theme = "light";
+    localStorage.setItem("restaurant-theme", "light");
     setTheme(initialTheme);
-    document.documentElement.dataset.theme = initialTheme;
+    document.documentElement.dataset.theme = "light";
     setMounted(true);
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((current) => {
-      const next: Theme = current === "light" ? "dark" : "light";
-
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem("restaurant-theme", next);
-
-      return next;
-    });
+    setTheme("light");
+    document.documentElement.dataset.theme = "light";
+    localStorage.setItem("restaurant-theme", "light");
   }, []);
 
   return (
