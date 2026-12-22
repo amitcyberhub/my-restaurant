@@ -145,7 +145,7 @@ export default function PhotoManagerPage() {
           <label>Photo title</label><input value={draft.title} maxLength={100} onChange={e=>setEdits(old=>({...old,[p.id]:{...draft,title:e.target.value}}))}/>
           <label>Category</label><select value={draft.category} onChange={e=>setEdits(old=>({...old,[p.id]:{...draft,category:e.target.value}}))}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select>
           <label>Image description</label><input value={draft.alt_text} maxLength={180} onChange={e=>setEdits(old=>({...old,[p.id]:{...draft,alt_text:e.target.value}}))}/>
-          <label>Replace photo</label><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setReplaceFiles(old=>({...old,[p.id]:e.target.files?.[0] as File}))}/>
+          <label>Replace photo</label><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const selected=e.target.files?.[0];setReplaceFiles(old=>{const next={...old};if(selected)next[p.id]=selected;else delete next[p.id];return next;});}}/>
           <small className="sub">{p.is_published?"Published on homepage":"Hidden from homepage"}</small>
           <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}>
             <button className="btn" type="button" disabled={busy} onClick={()=>savePhoto(p)}>Save / Replace</button>
