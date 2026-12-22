@@ -76,8 +76,8 @@ export async function POST(req: Request) {
     else if (mode === "fixed") advanceAmount = customAmount;
     else if (mode === "per_person") advanceAmount = customAmount * partySize;
     advanceAmount = Math.round(advanceAmount * 100) / 100;
-    if (!Number.isFinite(advanceAmount) || advanceAmount < 0 || advanceAmount > 10000000) {
-      return NextResponse.json({ error: "The restaurant's booking advance settings are invalid. Please contact the restaurant." }, { status: 400 });
+    if (!Number.isFinite(advanceAmount) || advanceAmount < 0 || advanceAmount > 10000000 || (advanceAmount > 0 && advanceAmount < 1)) {
+      return NextResponse.json({ error: "The booking advance must be zero or at least ₹1. Please contact the restaurant." }, { status: 400 });
     }
 
     const reservationId = randomUUID();
