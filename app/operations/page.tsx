@@ -1269,9 +1269,9 @@ export default function Operations() {
           <span className="side-link-text">Overview</span>
         </a>
 
-        <a className="side-link" href="#orders">
+        <a className="side-link" href={role === "kitchen" ? "/kitchen" : "#orders"}>
           <span className="side-icon"><ClipboardList size={19} /></span>
-          <span className="side-link-text">Live Orders</span>
+          <span className="side-link-text">{role === "cashier" ? "Cash Collection" : role === "kitchen" ? "Kitchen Queue" : role === "waiter" ? "Ready to Serve" : "Live Orders"}</span>
           <i>{orders.length}</i>
         </a>
 
